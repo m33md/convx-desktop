@@ -77,7 +77,7 @@ dependencies {
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktor")
     implementation("io.ktor:ktor-client-encoding:$ktor")
     implementation("org.brotli:dec:0.1.2")
-    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.25.2")
+    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.27.1")
 
     // lyrics
     implementation("org.jsoup:jsoup:1.22.1")

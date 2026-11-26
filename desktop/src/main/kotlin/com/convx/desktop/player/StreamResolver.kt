@@ -18,6 +18,7 @@ import com.music.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_65_10
 import com.music.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
 import com.music.innertube.models.YouTubeClient.Companion.IOS
 import com.music.innertube.models.YouTubeClient.Companion.MOBILE
+import com.music.innertube.models.YouTubeClient.Companion.TVHTML5
 import com.music.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY_EMBEDDED_PLAYER
 import com.music.innertube.models.YouTubeClient.Companion.VISIONOS
 import com.music.innertube.models.response.PlayerResponse
@@ -112,6 +113,7 @@ data class ResolvedStream(
             if (lossless) bitDepth?.let { add("$it-bit") } else if (bitrate > 0) add("${bitrate / 1000} kbps")
             sampleRateText?.let { add(it) }
             module?.let { add(it) }
+            if (client == LocalCopies.Client) add(client)
         }.joinToString(" · ")
 }
 
@@ -119,17 +121,25 @@ data class ResolvedStream(
  * Turns a video id into a stream URL. This is the phone's YTPlayerUtils chain minus
  * what needs an Android WebView (PoTokens): clients that hand out direct URLs come
  * first, and the signature-cipher clients go through NewPipe's JS deobfuscation.
+ * When YouTube Music is signed in, the TV client plays through the account, which is
+ * what gets past "Sign in to confirm you're not a bot" on a network YouTube distrusts.
  */
 object StreamResolver {
     private const val Tag = "StreamResolver"
 
-    /** Same lead client as the phone: fast, no PoToken. Then the phone's fallbacks that work without one. */
+    /**
+     * Same lead client as the phone: fast, no PoToken. Then the phone's fallbacks that work
+     * without one. None of the first five can carry the account, so on a network YouTube asks to
+     * prove it isn't a bot they all get that question; TVHTML5 sends the account's cookies (it is
+     * only asked when signed in) and needs no PoToken for its streams.
+     */
     private val clients: List<YouTubeClient> = listOf(
         ANDROID_VR_1_43_32,
         VISIONOS,
         IOS,
         ANDROID_VR_1_61_48,
         ANDROID_VR_1_65_10,
+        TVHTML5,
         TVHTML5_SIMPLY_EMBEDDED_PLAYER,
         ANDROID_VR_NO_AUTH,
         MOBILE,
@@ -154,13 +164,45 @@ object StreamResolver {
     private fun order(avoid: Set<String>): List<YouTubeClient> =
         clients.sortedWith(compareBy<YouTubeClient>({ it.key in avoid }, { isBotChecked(it) }))
 
+    private fun isBotCheck(response: PlayerResponse): Boolean =
+        response.playabilityStatus.status != "OK" && "bot" in response.playabilityStatus.reason.orEmpty().lowercase()
+
     private fun noteStatus(client: YouTubeClient, response: PlayerResponse) {
         if (response.playabilityStatus.status == "OK") {
             botChecked.remove(client.key)
-        } else if ("bot" in response.playabilityStatus.reason.orEmpty().lowercase()) {
+        } else if (isBotCheck(response)) {
             botChecked[client.key] = System.currentTimeMillis() + BotCheckPauseMs
         }
     }
+
+    /** TV and web clients run YouTube's player code, so their addresses need that code's "n" worked out too. */
+    private val YouTubeClient.runsPlayerCode: Boolean
+        get() = clientName.startsWith("TVHTML5") || clientName.startsWith("WEB")
+
+    /**
+     * The address to download [format] from. A TV or web client's address goes through NewPipe
+     * even when it came in plain, since YouTube refuses or crawls one whose "n" wasn't worked
+     * out; the app clients' addresses are ready as they come.
+     */
+    private fun streamUrl(client: YouTubeClient, format: PlayerResponse.StreamingData.Format, videoId: String): String? {
+        val direct = format.url?.takeIf { it.isNotBlank() }
+        if (direct != null && !client.runsPlayerCode) return direct
+        val solved = NewPipeExtractor.getStreamUrl(format, videoId)
+        if (solved == null) Log.i(Tag, "$videoId: couldn't work out ${client.key}'s address from YouTube's player code")
+        return solved ?: direct
+    }
+
+    /**
+     * What to tell someone when YouTube's last word was "Sign in to confirm you're not a bot",
+     * which reads as nonsense to someone who already is signed in.
+     */
+    private fun botCheckMessage(): String =
+        if (YouTube.cookie == null) {
+            "YouTube wants to make sure you're not a bot. Sign in to YouTube Music in Settings so Convx can play through your account."
+        } else {
+            "YouTube is asking this connection to prove it isn't a bot, even with your account. " +
+                "If you use a VPN or proxy, turn it off and try again, or sign out of YouTube Music in Settings and sign in again."
+        }
 
     /** Keep a little headroom so a URL never expires mid-download. */
     private const val ExpiryMarginMs = 10 * 60 * 1000L
@@ -217,6 +259,8 @@ object StreamResolver {
             var lastReason: String? = null
             var signatureTimestamp: Int? = null
             var signatureTimestampFetched = false
+            var asked = 0
+            var botChecks = 0
             for (client in order(avoidClients)) {
                 currentCoroutineContext().ensureActive()
                 if (client.loginRequired && YouTube.cookie == null) continue
@@ -236,6 +280,8 @@ object StreamResolver {
                         continue
                     }
                     noteStatus(client, response)
+                    asked++
+                    if (isBotCheck(response)) botChecks++
                     if (response.playabilityStatus.status != "OK") {
                         lastReason = response.playabilityStatus.reason ?: response.playabilityStatus.status
                         youTubeReason = response.playabilityStatus.reason
@@ -247,9 +293,7 @@ object StreamResolver {
                     }
                     for (format in formats.take(3)) {
                         currentCoroutineContext().ensureActive()
-                        val url = format.url?.takeIf { it.isNotBlank() }
-                            ?: NewPipeExtractor.getStreamUrl(format, videoId)
-                            ?: continue
+                        val url = streamUrl(client, format, videoId) ?: continue
                         val length = probe(url) ?: continue
                         val stream = ResolvedStream(
                             videoId = videoId,
@@ -281,10 +325,17 @@ object StreamResolver {
                     Log.w(Tag, "$videoId: ${client.key} failed", e)
                 }
             }
-            Log.w(Tag, "$videoId: no client gave a stream (last: $lastReason)")
+            Log.w(
+                Tag,
+                "$videoId: no client gave a stream (last: $lastReason; $botChecks of $asked asked for a bot check, " +
+                    "${if (YouTube.cookie == null) "signed out" else "signed in"})",
+            )
             Result.failure(
                 IllegalStateException(
-                    youTubeReason ?: "Couldn't get this song from YouTube. Check your connection and try again.",
+                    when {
+                        "bot" in youTubeReason.orEmpty().lowercase() -> botCheckMessage()
+                        else -> youTubeReason ?: "Couldn't get this song from YouTube. Check your connection and try again."
+                    },
                 ),
             )
         }
@@ -323,9 +374,7 @@ object StreamResolver {
                         val format = response.streamingData?.adaptiveFormats.orEmpty().firstOrNull {
                             it.isAudio && it.mimeType == stream.mimeType && it.contentLength == stream.contentLength
                         } ?: continue
-                        val url = format.url?.takeIf { it.isNotBlank() }
-                            ?: NewPipeExtractor.getStreamUrl(format, stream.videoId)
-                            ?: continue
+                        val url = streamUrl(client, format, stream.videoId) ?: continue
                         if (url == stream.url || probe(url, position) == null) continue
                         val fresh = stream.copy(
                             url = url,
