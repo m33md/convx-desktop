@@ -7,6 +7,7 @@
   The bundle is what Windows lists under Installed apps, so uninstalling goes through this window too.
   The MSI inside is hidden there, and is still the one jpackage made: it upgrades any Convx installed
   from an older .msi, and the in-app updater can still pass InstallFolder to keep Convx where it is.
+  Before it comes shortcuts.wxs (-d ShortcutsMsi), which keeps the desktop icon in its spot on updates.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
@@ -85,6 +86,12 @@
         <util:ProductSearch UpgradeCode="{6F1D1A6E-6A52-4F6B-9B0E-3C1F2D7A9C41}" Result="version" Variable="ConvxInstalledVersion" />
 
         <Chain>
+            <!-- Shares the shortcut components with Convx's MSI, so updating Convx never deletes the
+                 shortcuts: the desktop icon stays where it was put and pins keep working. Installed
+                 once; later setups find it there and leave it. -->
+            <MsiPackage Id="ConvxShortcuts" SourceFile="$(var.ShortcutsMsi)" Visible="no" Compressed="yes">
+                <MsiProperty Name="INSTALLDIR" Value="[InstallFolder]" />
+            </MsiPackage>
             <MsiPackage Id="ConvxMsi" SourceFile="$(var.Msi)" Visible="no" Compressed="yes">
                 <MsiProperty Name="INSTALLDIR" Value="[InstallFolder]" />
             </MsiPackage>

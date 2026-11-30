@@ -44,6 +44,38 @@ $msiPath = (Resolve-Path $Msi).Path
 $iconPath = (Resolve-Path $Icon).Path
 New-Item -ItemType Directory -Force (Split-Path -Parent $Out) | Out-Null
 if (-not $DisplayVersion) { $DisplayVersion = $Version }
-wix build "$PSScriptRoot/bundle.wxs" @ext -d "Version=$Version" -d "DisplayVersion=$DisplayVersion" -d "Msi=$msiPath" -d "Icon=$iconPath" -o $Out
+
+# The shortcuts package keeps the shortcuts through an update only while its components have the same
+# GUIDs as the shortcut components in Convx's MSI. If jpackage ever names them differently, stop here.
+function ShortcutComponents([string] $path) {
+    $flags = [Reflection.BindingFlags]
+    $installer = New-Object -ComObject WindowsInstaller.Installer
+    $db = $installer.GetType().InvokeMember('OpenDatabase', $flags::InvokeMethod, $null, $installer, [object[]] @([string] $path, [int] 0))
+    $view = $db.GetType().InvokeMember('OpenView', $flags::InvokeMethod, $null, $db, [object[]] @([string] 'SELECT `Component`.`ComponentId` FROM `Shortcut`, `Component` WHERE `Shortcut`.`Component_` = `Component`.`Component`'))
+    [void] $view.GetType().InvokeMember('Execute', $flags::InvokeMethod, $null, $view, $null)
+    $ids = @()
+    while ($true) {
+        $record = $view.GetType().InvokeMember('Fetch', $flags::InvokeMethod, $null, $view, $null)
+        if ($null -eq $record) { break }
+        $ids += [string] $record.GetType().InvokeMember('StringData', $flags::GetProperty, $null, $record, [object[]] @([int] 1))
+    }
+    [void] $view.GetType().InvokeMember('Close', $flags::InvokeMethod, $null, $view, $null)
+    foreach ($o in $view, $db, $installer) { [void] [Runtime.InteropServices.Marshal]::ReleaseComObject($o) }
+    [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+    return , @($ids | ForEach-Object { $_.ToUpperInvariant() } | Sort-Object)
+}
+$inMsi = ShortcutComponents $msiPath
+$inPackage = @(([xml] (Get-Content -Raw "$PSScriptRoot/shortcuts.wxs")).GetElementsByTagName('Component') |
+    ForEach-Object { $_.Guid.ToUpperInvariant() } | Sort-Object)
+Write-Host "Shortcut components in Convx's MSI: $($inMsi -join ', '); in shortcuts.wxs: $($inPackage -join ', ')"
+if (($inMsi -join ',') -ne ($inPackage -join ',')) {
+    throw "Convx's MSI has other shortcut components than shortcuts.wxs, so updates would move the desktop icon again"
+}
+
+$shortcutsMsi = Join-Path ([IO.Path]::GetTempPath()) 'convx-shortcuts\Convx-Shortcuts.msi'
+wix build "$PSScriptRoot/shortcuts.wxs" -arch x64 -o $shortcutsMsi
+Native 'Building the shortcuts package'
+
+wix build "$PSScriptRoot/bundle.wxs" @ext -d "Version=$Version" -d "DisplayVersion=$DisplayVersion" -d "Msi=$msiPath" -d "ShortcutsMsi=$shortcutsMsi" -d "Icon=$iconPath" -o $Out
 Native 'Building the setup'
 Write-Host "Built $Out ($((Get-Item $Out).Length) bytes), Convx $DisplayVersion (bundle $Version)"

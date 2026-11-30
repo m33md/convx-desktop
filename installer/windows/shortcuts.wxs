@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Convx's desktop and Start menu shortcuts, in a small MSI of their own. The setup installs it before
+  Convx's MSI and leaves it in place when it updates Convx; it goes when Convx is uninstalled.
+
+  Updating Convx is an MSI major upgrade: Windows Installer removes the installed Convx, then installs
+  the new one. On its own that deletes the shortcuts and makes them again, so Windows puts the desktop
+  icon in the first free spot and forgets where it was. Windows Installer removes a component only with
+  the last installed product that has it, so these components carry the GUIDs jpackage gives the
+  shortcuts in Convx's MSI (name-based, from "Shortcut@<path>", the same in every Convx). With this
+  package installed, removing the old Convx leaves both shortcut files as they are. build-bundle.ps1
+  checks that Convx's MSI still uses these GUIDs.
+
+  ProductCode and Version never change, so a setup that finds this package installed leaves it alone.
+  INSTALLDIR comes from the setup, the folder Convx is installed in.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+    <Package Name="Convx shortcuts" Manufacturer="Convx" Version="1.0.0" Language="1033"
+             ProductCode="{E1A19078-FF10-4E8C-B4C7-6443458EBEF2}"
+             UpgradeCode="{46BE9A98-B580-48B1-B564-1DA5524C43A3}"
+             Scope="perUser">
+        <SummaryInformation Description="Convx shortcuts" />
+
+        <Feature Id="Shortcuts">
+            <ComponentRef Id="DesktopShortcut" />
+            <ComponentRef Id="StartMenuShortcut" />
+        </Feature>
+
+        <StandardDirectory Id="LocalAppDataFolder">
+            <Directory Id="INSTALLDIR" Name="Convx" />
+        </StandardDirectory>
+
+        <StandardDirectory Id="DesktopFolder">
+            <Component Id="DesktopShortcut" Guid="{CBA890E2-545B-3045-966A-F8DF1B0075D9}">
+                <Shortcut Id="DesktopShortcut" Name="Convx" Target="[INSTALLDIR]Convx.exe" WorkingDirectory="INSTALLDIR" />
+                <RegistryValue Root="HKCU" Key="Software\Convx\Convx\Shortcuts" Name="Desktop" Type="integer" Value="1" KeyPath="yes" />
+                <!-- jpackage keeps a key per version under Software\Convx\Convx. An old Convx can't
+                     remove the values its shared shortcut components hold, so the last uninstall
+                     clears the lot. -->
+                <RemoveRegistryKey Root="HKCU" Key="Software\Convx\Convx" Action="removeOnUninstall" />
+            </Component>
+        </StandardDirectory>
+
+        <StandardDirectory Id="ProgramMenuFolder">
+            <Directory Id="StartMenuFolder" Name="Convx">
+                <Component Id="StartMenuShortcut" Guid="{C501F40B-EFF1-3898-AA79-0D0D33663C40}">
+                    <Shortcut Id="StartMenuShortcut" Name="Convx" Target="[INSTALLDIR]Convx.exe" WorkingDirectory="INSTALLDIR" />
+                    <RemoveFolder Id="StartMenuFolder" On="uninstall" />
+                    <RegistryValue Root="HKCU" Key="Software\Convx\Convx\Shortcuts" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+                </Component>
+            </Directory>
+        </StandardDirectory>
+    </Package>
+</Wix>
