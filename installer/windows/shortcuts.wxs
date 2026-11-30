@@ -42,10 +42,10 @@
         </StandardDirectory>
 
         <StandardDirectory Id="ProgramMenuFolder">
-            <Directory Id="StartMenuFolder" Name="Convx">
+            <Directory Id="ConvxMenuFolder" Name="Convx">
                 <Component Id="StartMenuShortcut" Guid="{C501F40B-EFF1-3898-AA79-0D0D33663C40}">
                     <Shortcut Id="StartMenuShortcut" Name="Convx" Target="[INSTALLDIR]Convx.exe" WorkingDirectory="INSTALLDIR" />
-                    <RemoveFolder Id="StartMenuFolder" On="uninstall" />
+                    <RemoveFolder Id="ConvxMenuFolder" On="uninstall" />
                     <RegistryValue Root="HKCU" Key="Software\Convx\Convx\Shortcuts" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
                 </Component>
             </Directory>
