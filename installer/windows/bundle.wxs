@@ -7,6 +7,8 @@
   The bundle is what Windows lists under Installed apps, so uninstalling goes through this window too.
   The MSI inside is hidden there, and is still the one jpackage made: it upgrades any Convx installed
   from an older .msi, and the in-app updater can still pass InstallFolder to keep Convx where it is.
+  Before it comes shortcuts.wxs (-d ShortcutsMsi): it holds the desktop and Start menu shortcuts, so
+  updates never touch them and the desktop icon keeps its spot.
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
@@ -85,8 +87,17 @@
         <util:ProductSearch UpgradeCode="{6F1D1A6E-6A52-4F6B-9B0E-3C1F2D7A9C41}" Result="version" Variable="ConvxInstalledVersion" />
 
         <Chain>
+            <!-- The shortcuts. Installed once; later setups find it there and leave it, so the desktop
+                 icon stays where it was put and pins keep working. -->
+            <MsiPackage Id="ConvxShortcuts" SourceFile="$(var.ShortcutsMsi)" Visible="no" Compressed="yes">
+                <MsiProperty Name="INSTALLDIR" Value="[InstallFolder]" />
+            </MsiPackage>
+            <!-- Convx itself, without jpackage's own shortcuts: Windows Installer would delete them and
+                 make them again on every update. [ConvxNoShortcuts] is never set, so both are empty. -->
             <MsiPackage Id="ConvxMsi" SourceFile="$(var.Msi)" Visible="no" Compressed="yes">
                 <MsiProperty Name="INSTALLDIR" Value="[InstallFolder]" />
+                <MsiProperty Name="JP_INSTALL_DESKTOP_SHORTCUT" Value="[ConvxNoShortcuts]" />
+                <MsiProperty Name="JP_INSTALL_STARTMENU_SHORTCUT" Value="[ConvxNoShortcuts]" />
             </MsiPackage>
         </Chain>
     </Bundle>
