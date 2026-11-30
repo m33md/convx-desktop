@@ -45,8 +45,9 @@ $iconPath = (Resolve-Path $Icon).Path
 New-Item -ItemType Directory -Force (Split-Path -Parent $Out) | Out-Null
 if (-not $DisplayVersion) { $DisplayVersion = $Version }
 
-# The shortcuts package keeps the shortcuts through an update only while its components have the same
-# GUIDs as the shortcut components in Convx's MSI. If jpackage ever names them differently, stop here.
+# The shortcuts package keeps a Convx's own shortcuts through an update only while its "Kept" components
+# have the same GUIDs as the shortcut components in Convx's MSI. If jpackage ever names them
+# differently, stop here.
 function ShortcutComponents([string] $path) {
     $flags = [Reflection.BindingFlags]
     $installer = New-Object -ComObject WindowsInstaller.Installer
@@ -66,14 +67,14 @@ function ShortcutComponents([string] $path) {
 }
 $inMsi = ShortcutComponents $msiPath
 $inPackage = @(([xml] (Get-Content -Raw "$PSScriptRoot/shortcuts.wxs")).GetElementsByTagName('Component') |
-    ForEach-Object { $_.Guid.ToUpperInvariant() } | Sort-Object)
-Write-Host "Shortcut components in Convx's MSI: $($inMsi -join ', '); in shortcuts.wxs: $($inPackage -join ', ')"
+    Where-Object { $_.Id -like '*Kept' } | ForEach-Object { $_.Guid.ToUpperInvariant() } | Sort-Object)
+Write-Host "Shortcut components in Convx's MSI: $($inMsi -join ', '); kept by shortcuts.wxs: $($inPackage -join ', ')"
 if (($inMsi -join ',') -ne ($inPackage -join ',')) {
-    throw "Convx's MSI has other shortcut components than shortcuts.wxs, so updates would move the desktop icon again"
+    throw "Convx's MSI has other shortcut components than shortcuts.wxs keeps, so updates would move the desktop icon again"
 }
 
 $shortcutsMsi = Join-Path ([IO.Path]::GetTempPath()) 'convx-shortcuts\Convx-Shortcuts.msi'
-wix build "$PSScriptRoot/shortcuts.wxs" -arch x64 -o $shortcutsMsi
+wix build "$PSScriptRoot/shortcuts.wxs" -arch x64 -d "Icon=$iconPath" -o $shortcutsMsi
 Native 'Building the shortcuts package'
 
 wix build "$PSScriptRoot/bundle.wxs" @ext -d "Version=$Version" -d "DisplayVersion=$DisplayVersion" -d "Msi=$msiPath" -d "ShortcutsMsi=$shortcutsMsi" -d "Icon=$iconPath" -o $Out

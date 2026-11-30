@@ -8,12 +8,17 @@ param(
     [Parameter(Mandatory)] [string] $OutDir,
     # The setup on the download page now, if there is one from another commit: this one has to update
     # a Convx it installed.
-    [string] $Previous = ''
+    [string] $Previous = '',
+    # This setup again with a higher bundle version, standing in for the next release: it has to
+    # update this one without touching the shortcuts.
+    [string] $Next = ''
 )
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $Setup = (Resolve-Path $Setup).Path
 $Msi = (Resolve-Path $Msi).Path
+if ($Next -and (Test-Path $Next)) { $Next = (Resolve-Path $Next).Path }
+elseif ($Next) { Write-Host "::warning::No newer setup at $Next to update over this one"; $Next = '' }
 $OutDir = (Resolve-Path $OutDir).Path
 
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
@@ -163,7 +168,6 @@ public class ShortcutWatch : IDisposable {
     }
 }
 '@
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 
 $exe = Join-Path $env:LOCALAPPDATA 'Convx\Convx.exe'
 $desktopDir = [Environment]::GetFolderPath('Desktop')
@@ -229,52 +233,14 @@ function Entries {
         ForEach-Object { "$($_.DisplayName) $($_.DisplayVersion) (hidden: $([bool] $_.SystemComponent))" }
 }
 
-# Where Explorer shows a desktop icon, as "x,y" on the screen, or '' when there's no desktop to ask.
-function Desktop-Spot([string] $name) {
-    $ae = [System.Windows.Automation.AutomationElement]
-    $both = [System.Windows.Automation.Condition[]] @(
-        (New-Object System.Windows.Automation.PropertyCondition($ae::ControlTypeProperty, [System.Windows.Automation.ControlType]::ListItem)),
-        (New-Object System.Windows.Automation.PropertyCondition($ae::NameProperty, $name)))
-    $item = New-Object System.Windows.Automation.AndCondition -ArgumentList (, $both)
-    try {
-        foreach ($class in 'Progman', 'WorkerW') {
-            $windows = $ae::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children,
-                (New-Object System.Windows.Automation.PropertyCondition($ae::ClassNameProperty, $class)))
-            foreach ($window in $windows) {
-                $found = $window.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $item)
-                if ($found) {
-                    $r = $found.Current.BoundingRectangle
-                    if (-not $r.IsEmpty -and -not [double]::IsInfinity($r.X)) { return "$([int] $r.X),$([int] $r.Y)" }
-                }
-            }
-        }
-    } catch { Write-Host "Couldn't ask Explorer about the desktop: $($_.Exception.Message)" }
-    return ''
-}
-
-# A file on the desktop, so the shortcut a setup makes next lands in the spot after it. Once the file
-# is gone that first spot is free, and a shortcut deleted and made again would move there.
-function Hold-Spot {
-    $file = Join-Path $desktopDir 'Convx spot.txt'
-    Set-Content $file 'holds a spot'
-    Start-Sleep -Seconds 3
-    Write-Host "The placeholder sits at $(Desktop-Spot 'Convx spot.txt')$(Desktop-Spot 'Convx spot')"
-    return $file
-}
-
-function Free-Spot([string] $file) {
-    Remove-Item $file -Force -ErrorAction SilentlyContinue
-    Start-Sleep -Seconds 3
-}
-
 function Shortcuts {
-    @{ Desktop = [ShortcutWatch]::Id($desktopLink); Menu = [ShortcutWatch]::Id($menuLink); Spot = (Desktop-Spot 'Convx') }
+    @{ Desktop = [ShortcutWatch]::Id($desktopLink); Menu = [ShortcutWatch]::Id($menuLink) }
 }
 
-# What an update did to the shortcuts that someone would notice: a shortcut deleted or made again,
-# or the desktop icon in another spot.
+# What an update did to the shortcuts. Explorer keeps a desktop icon in its spot as long as the file
+# stays; one deleted and made again (a new file id) goes to the first free spot.
 function Shortcut-Changes($before, $after, [string[]] $events) {
-    Write-Host "Desktop shortcut: id $($before.Desktop) -> $($after.Desktop), at '$($before.Spot)' -> '$($after.Spot)'; Start menu shortcut: id $($before.Menu) -> $($after.Menu)"
+    Write-Host "Desktop shortcut: id $($before.Desktop) -> $($after.Desktop); Start menu shortcut: id $($before.Menu) -> $($after.Menu)"
     Write-Host "File changes on the desktop and in the Start menu while it ran:"
     $events | ForEach-Object { Write-Host "  $_" }
     $changes = @()
@@ -285,8 +251,6 @@ function Shortcut-Changes($before, $after, [string[]] $events) {
     elseif ($after.Menu -ne $before.Menu) { $changes += 'the Start menu shortcut is a new file' }
     $gone = @($events | Where-Object { $_ -match '^(Deleted|Renamed) ' -and $_ -match '\\Convx(\.lnk)?( ->|$)' })
     if ($gone.Count) { $changes += "a shortcut was deleted or replaced ($($gone -join '; '))" }
-    if ($before.Spot -and $after.Spot -and $after.Spot -ne $before.Spot) { $changes += "the desktop icon moved from $($before.Spot) to $($after.Spot)" }
-    if (-not $before.Spot -or -not $after.Spot) { Write-Host "Explorer showed no desktop icons to compare, so only the files were checked" }
     return , $changes
 }
 
@@ -375,6 +339,33 @@ Step 'The updater way: /passive with the install folder' {
     Shot $s '10-passive'
     if (-not $s.Process.WaitForExit(300000)) { throw 'The passive install never finished' }
     Write-Host "Passive setup exited with $($s.Process.ExitCode); Convx.exe there: $(Test-Path $exe)"
+    # A first install: the shortcuts package makes both shortcuts.
+    foreach ($link in $desktopLink, $menuLink) { if (-not (Test-Path $link)) { throw "No $link after installing" } }
+    $target = (New-Object -ComObject WScript.Shell).CreateShortcut($desktopLink).TargetPath
+    Write-Host "The desktop shortcut opens $target"
+    if ($target -ne $exe) { throw "The desktop shortcut opens $target, not $exe" }
+}
+
+if ($Next) {
+    # The next release's setup over this one, as the in-app updater runs it: the shortcuts package is
+    # already there and stays, Convx's MSI makes no shortcuts, so neither shortcut is touched.
+    Step 'A newer setup updates this one' {
+        $before = Shortcuts
+        $watch = New-Object ShortcutWatch -ArgumentList (, [string[]] @($desktopDir, $programsDir))
+        $p = Start-Process -FilePath $Next -ArgumentList @('/passive', '/norestart', "InstallFolder=$(Split-Path -Parent $exe)", '-log', "`"$(Join-Path $OutDir 'next.log')`"") -PassThru -Wait
+        Start-Sleep -Seconds 3
+        $events = $watch.Events
+        $watch.Dispose()
+        Write-Host "The newer setup exited with $($p.ExitCode); Installed apps: $((Entries) -join '; ')"
+        if (-not (Test-Path $exe)) { throw 'Convx.exe is gone after the update' }
+        $changes = Shortcut-Changes $before (Shortcuts) $events
+        if ($changes.Count) { throw "The update changed the shortcuts: $($changes -join '; ')" }
+        $p = Start-Process -FilePath $Next -ArgumentList @('/uninstall', '/quiet', '-log', "`"$(Join-Path $OutDir 'next-uninstall.log')`"") -PassThru -Wait
+        Write-Host "Uninstalling it exited with $($p.ExitCode); Installed apps: $((Entries) -join '; ')"
+        foreach ($left in $exe, $desktopLink, (Split-Path -Parent $menuLink), 'HKCU:\Software\Convx\Convx') {
+            if (Test-Path $left) { throw "$left is still there after uninstalling" }
+        }
+    }
 }
 
 if ($Previous) {
@@ -383,10 +374,8 @@ if ($Previous) {
     Step 'An update without the shortcuts package (for comparison)' {
         $p = Start-Process -FilePath $Setup -ArgumentList @('/uninstall', '/quiet', '-log', "`"$(Join-Path $OutDir 'clean-0.log')`"") -PassThru -Wait
         Write-Host "Uninstall before it exited with $($p.ExitCode)"
-        $spot = Hold-Spot
         $p = Start-Process -FilePath $Previous -ArgumentList @('/quiet', '/norestart', '-log', "`"$(Join-Path $OutDir 'comparison-download-page.log')`"") -PassThru -Wait
         Write-Host "The download page's setup exited with $($p.ExitCode)"
-        Free-Spot $spot
         $before = Shortcuts
         $watch = New-Object ShortcutWatch -ArgumentList (, [string[]] @($desktopDir, $programsDir))
         $p = Start-Process msiexec.exe -ArgumentList @('/i', "`"$Msi`"", '/qn', '/l*v', "`"$(Join-Path $OutDir 'comparison-msi.log')`"") -PassThru -Wait
@@ -410,11 +399,9 @@ if ($Previous) {
     Step 'The setup on the download page, then this one updates it' {
         $p = Start-Process -FilePath $Setup -ArgumentList @('/uninstall', '/quiet', '-log', "`"$(Join-Path $OutDir 'clean.log')`"") -PassThru -Wait
         Write-Host "Uninstall before it exited with $($p.ExitCode); Convx.exe there: $(Test-Path $exe)"
-        $spot = Hold-Spot
         $p = Start-Process -FilePath $Previous -ArgumentList @('/quiet', '/norestart', '-log', "`"$(Join-Path $OutDir 'download-page.log')`"") -PassThru -Wait
         Write-Host "The download page's setup exited with $($p.ExitCode); Installed apps: $((Entries) -join '; ')"
         if (-not (Test-Path $exe)) { throw "The download page's setup didn't install Convx" }
-        Free-Spot $spot
         # Covers saved by a Convx that kept its cache in the install folder, and by one that keeps it
         # in Convx Cache beside it: an update empties the install folder, never Convx Cache.
         $inInstall = Join-Path (Split-Path -Parent $exe) 'local-covers'
@@ -437,8 +424,8 @@ if ($Previous) {
         $events = $watch.Events
         $watch.Dispose()
         $changes = Shortcut-Changes $before (Shortcuts) $events
-        if ($changes.Count) { throw "The update moved the shortcuts: $($changes -join '; ')" }
-        Write-Host 'The update kept both shortcuts, and the desktop icon in its spot'
+        if ($changes.Count) { throw "The update changed the shortcuts: $($changes -join '; ')" }
+        Write-Host 'The update left both shortcuts as they were'
         $listed = @(Entries | Where-Object { $_ -like '*(hidden: False)' })
         Write-Host "Installed apps: $((Entries) -join '; ')"
         if ($listed.Count -ne 1) { throw "Installed apps lists $($listed.Count) Convx" }
