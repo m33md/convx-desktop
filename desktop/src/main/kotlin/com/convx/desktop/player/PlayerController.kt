@@ -34,6 +34,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.withContext
 import kotlin.math.pow
 
 data class PlayerState(
@@ -853,7 +855,9 @@ object PlayerController : AudioEngine.Listener {
                 offline != null -> CachedAudio.Complete(offline.second)
                 else -> AudioCache.open(stream)
             }
-            engineToken = engine.load(source, startMs, playWhenReady, stream.durationMs, trackGain(stream), fadeInMs)
+            val gain = trackGain(stream, source)
+            if (_state.value.current?.id != song.id) return@launch
+            engineToken = engine.load(source, startMs, playWhenReady, stream.durationMs, gain, fadeInMs)
             _state.update { it.copy(stream = stream, durationMs = stream.durationMs ?: it.durationMs) }
             if (startMs == 0L) resetListen(song.id)
         }
@@ -879,6 +883,13 @@ object PlayerController : AudioEngine.Listener {
             delay(3_000)
             val song = SpotifyMatcher.resolve(next) ?: return@launch
             val id = song.id
+            // A file with no loudness from YouTube is measured now, so the next song starts at its level.
+            if (AppSettings.value.normalizeAudio) {
+                val file = LocalMusic.track(id)?.takeIf { LocalMusic.isLocal(id) }?.path?.let { java.io.File(it) }
+                    ?: Downloads.offline(id)?.takeIf { it.first.loudnessDb == null }?.second
+                    ?: LocalCopies.find(song)?.takeIf { it.first.loudnessDb == null }?.second
+                file?.takeIf { it.isFile }?.let(Loudness::warm)
+            }
             if (LocalMusic.isLocal(id) || AudioCache.isCachedForPlayback(id) || Downloads.isDownloaded(id) || LocalCopies.find(song) != null) return@launch
             StreamResolver.resolveFor(song, AppSettings.value.audioQuality).onSuccess { AudioCache.prefetch(it) }
         }
@@ -900,7 +911,7 @@ object PlayerController : AudioEngine.Listener {
             offline != null -> CachedAudio.Complete(offline.second)
             else -> AudioCache.open(stream)
         }
-        return AutoMix.Prepared(song, stream, source, trackGain(stream))
+        return AutoMix.Prepared(song, stream, source, trackGain(stream, source))
     }
 
     /** AutoMix brought the next song in: it's the current song now, already playing from [cueMs]. */
@@ -967,11 +978,19 @@ object PlayerController : AudioEngine.Listener {
         vocalReduction = settings.vocalReduction,
     )
 
-    /** The phone's normalisation: YouTube's loudness for the song, turned into -15..+3 dB. */
-    private fun trackGain(stream: ResolvedStream): Float {
+    /**
+     * The phone's normalisation: YouTube's loudness for the song, turned into -15..+3 dB. A file
+     * YouTube gives no figure for (your own, a module's FLAC or EAC3, a copy saved from a module)
+     * is measured instead, once, and brought to the same level (see [Loudness]).
+     */
+    private suspend fun trackGain(stream: ResolvedStream, source: CachedAudio): Float {
         if (!AppSettings.value.normalizeAudio) return 1f
-        val loudness = stream.loudnessDb ?: return 1f
-        return 10.0.pow((-loudness).coerceIn(-15.0, 3.0) / 20.0).toFloat()
+        stream.loudnessDb?.let { return 10.0.pow((-it).coerceIn(-15.0, 3.0) / 20.0).toFloat() }
+        val file = (source as? CachedAudio.Complete)?.file
+            ?: stream.url.takeIf { it.startsWith("file:") }?.let { runCatching { java.io.File(java.net.URI(it)) }.getOrNull() }
+            ?: return 1f
+        val measured = Loudness.known(file) ?: withContext(Dispatchers.IO) { runInterruptible { Loudness.of(file) } } ?: return 1f
+        return Loudness.amplitude(Loudness.gainDb(measured))
     }
 
     private fun applyVolume() {

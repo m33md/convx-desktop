@@ -182,6 +182,8 @@ jobs:
         run: |
           $msi = Get-ChildItem build/compose/binaries/main/msi/*.msi | Select-Object -First 1
           ../installer/windows/build-bundle.ps1 -Msi $msi.FullName -Version $env:CONVX_PACKAGE_VERSION -DisplayVersion $env:CONVX_VERSION -Icon src/main/resources/convx.ico -Out build/setup/Convx-Setup.exe
+          # The same setup with a higher number, only for "Try the setup" to update over this one; never published.
+          ../installer/windows/build-bundle.ps1 -Msi $msi.FullName -Version "$env:CONVX_PACKAGE_VERSION.1" -DisplayVersion $env:CONVX_VERSION -Icon src/main/resources/convx.ico -Out "$env:RUNNER_TEMP/next/Convx-Setup.exe"
 
       - name: Try the setup
         id: trysetup
@@ -206,7 +208,7 @@ jobs:
           }
           if (-not $previous) { Write-Host '::warning::No setup from another commit on the download page to update over' }
           $ErrorActionPreference = 'Stop'
-          ../installer/windows/preview.ps1 -Setup build/setup/Convx-Setup.exe -Msi $msi.FullName -OutDir build/snapshots/setup -Previous $previous
+          ../installer/windows/preview.ps1 -Setup build/setup/Convx-Setup.exe -Msi $msi.FullName -OutDir build/snapshots/setup -Previous $previous -Next "$env:RUNNER_TEMP\next\Convx-Setup.exe"
 
       - name: Publish screenshots
         if: github.event_name == 'push' && hashFiles('desktop/build/snapshots/**') != ''

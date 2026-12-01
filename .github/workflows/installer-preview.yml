@@ -48,12 +48,15 @@ jobs:
         run: |
           ./installer/windows/build-bundle.ps1 -Msi build/Convx.msi -Version (Get-Content build/version.txt).Trim() `
             -Icon desktop/src/main/resources/convx.ico -Out build/Convx-Setup.exe
+          # The same setup with a higher number, for the try below to update over the first one.
+          ./installer/windows/build-bundle.ps1 -Msi build/Convx.msi -Version "$((Get-Content build/version.txt).Trim()).1" `
+            -DisplayVersion (Get-Content build/version.txt).Trim() -Icon desktop/src/main/resources/convx.ico -Out build/next/Convx-Setup.exe
 
       - name: Try it and take screenshots
         if: steps.msi.outputs.skip != 'true'
         shell: powershell
         timeout-minutes: 15
-        run: ./installer/windows/preview.ps1 -Setup build/Convx-Setup.exe -Msi build/Convx.msi -OutDir build/preview
+        run: ./installer/windows/preview.ps1 -Setup build/Convx-Setup.exe -Msi build/Convx.msi -OutDir build/preview -Next build/next/Convx-Setup.exe
 
       - name: Publish screenshots
         if: always() && hashFiles('build/preview/**') != ''

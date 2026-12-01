@@ -13,6 +13,7 @@ import com.convx.desktop.integrations.spotify.SpotifyApi
 import com.convx.desktop.integrations.spotify.SpotifyPlaylist
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -156,6 +157,10 @@ fun AppMenu(anchor: MenuAnchor, content: @Composable () -> Unit) {
                 onKeyEvent = { event -> morph.moveFocus(event) },
             ) {
                 morph.focus = LocalFocusManager.current
+                androidx.compose.runtime.DisposableEffect(Unit) {
+                    OpenMenus.count++
+                    onDispose { OpenMenus.count-- }
+                }
                 val origin = remember(morph, fromButton) { { if (fromButton) morph.host?.center ?: morph.point else morph.point } }
                 CompositionLocalProvider(LocalMenuOrigin provides origin) {
                     MorphingMenu(morph, placement, shape, backdrop, content)
@@ -163,6 +168,11 @@ fun AppMenu(anchor: MenuAnchor, content: @Composable () -> Unit) {
             }
         }
     }
+}
+
+/** How many menus are open: the window leaves its arrow keys and Space to them meanwhile. */
+object OpenMenus {
+    var count = 0
 }
 
 /** Where the open menu came from, in window px: its button's centre, or the right-click. */
@@ -276,7 +286,9 @@ private fun MorphingMenu(
     val window = LocalWindowInfo.current.containerSize
     val reveal = remember { MenuReveal() }
     val cornerPx = shape.topStart.toPx(Size(1000f, 1000f), density)
-    val maxHeight = with(density) { (window.height.toDp() - 16.dp).coerceIn(120.dp, 560.dp) }
+    // As tall as the window allows, up to about 15 rows; a longer menu scrolls, with a bar that says so.
+    val maxHeight = with(density) { (window.height.toDp() - 16.dp).coerceIn(120.dp, 760.dp) }
+    val scroll = rememberScrollState()
     val glass = if (backdrop != null) {
         Modifier.liquidGlass(shape, MenuGlass, highlightAlpha = 0.20f, backdrop = backdrop)
     } else {
@@ -321,13 +333,32 @@ private fun MorphingMenu(
                     .heightIn(max = maxHeight)
                     .padding(vertical = 8.dp)
                     .width(IntrinsicSize.Max)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(scroll),
             ) {
                 content()
             }
         }
+        // Rows below the bottom of the glass were easy to miss without it (Discord report).
+        if (scroll.maxValue > 0) {
+            Box(Modifier.matchParentSize().graphicsLayer { alpha = morph.contentAlpha.value }) {
+                androidx.compose.foundation.VerticalScrollbar(
+                    adapter = androidx.compose.foundation.rememberScrollbarAdapter(scroll),
+                    style = MenuScrollbar,
+                    modifier = Modifier.align(androidx.compose.ui.Alignment.CenterEnd).fillMaxHeight().padding(vertical = 14.dp, horizontal = 3.dp),
+                )
+            }
+        }
     }
 }
+
+private val MenuScrollbar = androidx.compose.foundation.ScrollbarStyle(
+    minimalHeight = 24.dp,
+    thickness = 4.dp,
+    shape = RoundedCornerShape(2.dp),
+    hoverDurationMillis = 200,
+    unhoverColor = Color.White.copy(alpha = 0.28f),
+    hoverColor = Color.White.copy(alpha = 0.5f),
+)
 
 /** Hands each row of an opening menu its turn, so the rows come in one after another. */
 private class MenuReveal {
@@ -404,23 +435,7 @@ fun SongMenuContent(
                 Overlays.toast("Added to $name")
             }
         }
-        MenuDivider()
-        // A folder's playlist holds what's in the folder, so songs can't be put in it by hand.
-        for (playlist in library.localPlaylists.filterNot { com.convx.desktop.player.FolderPlaylists.isFolderPlaylist(it.id) }) {
-            MenuItem(playlist.name, "queue_music") {
-                Library.addToPlaylist(playlist.id, listOf(song))
-                Overlays.toast("Added to ${playlist.name}")
-                dismiss()
-            }
-        }
-        YouTubePlaylistItems(library) { playlist ->
-            YouTubePlaylists.add(playlist, listOf(song))
-            dismiss()
-        }
-        SpotifyPlaylistItems(library) { playlist ->
-            com.convx.desktop.ui.screens.addToSpotifyPlaylist(playlist, listOf(song))
-            dismiss()
-        }
+        PlaylistChoices(library, { listOf(song) }, dismiss)
         return
     }
 
@@ -498,40 +513,66 @@ fun SongMenuContent(
     }
 }
 
-/** Your own YouTube Music playlists, under the Convx ones, while signed in. */
-@Composable
-private fun YouTubePlaylistItems(library: com.convx.desktop.data.LibraryData, onPick: (com.convx.desktop.data.SavedPlaylist) -> Unit) {
-    val playlists = remember(library.playlists) { YouTubePlaylists.editable(library) }
-    if (playlists.isEmpty()) return
-    if (library.localPlaylists.isNotEmpty()) MenuDivider()
-    for (playlist in playlists) {
-        MenuItem(playlist.title, "cloud") { onPick(playlist) }
-    }
-}
-
 /**
- * Your Spotify playlists, under the rest, while you're logged in to Spotify. One that's in Convx
- * already is listed above as that playlist, so only the others are here; picking one brings it in
- * (see addToSpotifyPlaylist).
+ * Add to playlist's places, each under its own heading so a long list is easy to look through:
+ * your Convx playlists, your Spotify ones (the Convx copies of them, then those only on Spotify,
+ * while you're logged in), and your own YouTube Music ones while signed in.
  */
 @Composable
-private fun SpotifyPlaylistItems(library: com.convx.desktop.data.LibraryData, onPick: (SpotifyPlaylist) -> Unit) {
+private fun PlaylistChoices(library: com.convx.desktop.data.LibraryData, songs: () -> List<Song>, dismiss: () -> Unit) {
+    // A folder's playlist holds what's in the folder, so songs can't be put in it by hand.
+    val (spotifyCopies, convx) = remember(library.localPlaylists) {
+        library.localPlaylists.filterNot { com.convx.desktop.player.FolderPlaylists.isFolderPlaylist(it.id) }
+            .partition { com.convx.desktop.ui.shell.PlaylistSource.ofLocal(it.id) == com.convx.desktop.ui.shell.PlaylistSource.Spotify || it.spotifyId != null }
+    }
+    fun addTo(playlist: com.convx.desktop.data.LocalPlaylist) {
+        Library.addToPlaylist(playlist.id, songs())
+        Overlays.toast("Added to ${playlist.name}")
+        dismiss()
+    }
+    if (convx.isNotEmpty()) {
+        MenuHeading("Convx")
+        for (playlist in convx) MenuItem(playlist.name, "queue_music") { addTo(playlist) }
+    }
+    // Your Spotify playlists: one in Convx already is that copy; the rest are brought in when picked.
     val account by SpotifyAccount.state.collectAsState()
     val signedIn = account is SpotifyAccount.State.SignedIn
     // As last read (the side bar reads them at start), and read now if they haven't been yet.
     var lists by remember { mutableStateOf(SpotifyApi.knownPlaylists) }
     LaunchedEffect(signedIn) { if (signedIn) SpotifyApi.playlists().onSuccess { lists = it } }
-    val onlyOnSpotify = remember(lists, library.localPlaylists) {
+    val onlyOnSpotify = remember(lists, library.localPlaylists, signedIn) {
+        if (!signedIn) return@remember emptyList<SpotifyPlaylist>()
         val all = lists.orEmpty()
         val copies = PlaylistImport.copies(all, library.localPlaylists)
         all.filterIndexed { i, _ -> copies[i] == null }
     }
-    if (!signedIn || onlyOnSpotify.isEmpty()) return
-    MenuDivider()
-    Text("Spotify", style = ConvxType.Caption, color = ConvxColors.SecondaryLabel, modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 2.dp))
-    for (playlist in onlyOnSpotify) {
-        MenuItem(playlist.name.ifBlank { "Untitled playlist" }, "queue_music") { onPick(playlist) }
+    if (spotifyCopies.isNotEmpty() || onlyOnSpotify.isNotEmpty()) {
+        MenuHeading("Spotify")
+        for (playlist in spotifyCopies) MenuItem(playlist.name, "queue_music") { addTo(playlist) }
+        for (playlist in onlyOnSpotify) {
+            MenuItem(playlist.name.ifBlank { "Untitled playlist" }, "queue_music") {
+                com.convx.desktop.ui.screens.addToSpotifyPlaylist(playlist, songs())
+                dismiss()
+            }
+        }
     }
+    val youTube = remember(library.playlists) { YouTubePlaylists.editable(library) }
+    if (youTube.isNotEmpty()) {
+        MenuHeading("YouTube Music")
+        for (playlist in youTube) {
+            MenuItem(playlist.title, "cloud") {
+                YouTubePlaylists.add(playlist, songs())
+                dismiss()
+            }
+        }
+    }
+}
+
+/** A divider and a small heading over a group of a menu's rows. */
+@Composable
+private fun MenuHeading(text: String) {
+    MenuDivider()
+    Text(text, style = ConvxType.Caption, color = ConvxColors.SecondaryLabel, modifier = Modifier.padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 2.dp))
 }
 
 /** Menu for a whole collection: album, playlist, mix. */
@@ -562,23 +603,7 @@ fun CollectionMenuContent(
                 Overlays.toast("Added to $name")
             }
         }
-        MenuDivider()
-        // A folder's playlist holds what's in the folder, so songs can't be put in it by hand.
-        for (playlist in library.localPlaylists.filterNot { com.convx.desktop.player.FolderPlaylists.isFolderPlaylist(it.id) }) {
-            MenuItem(playlist.name, "queue_music") {
-                Library.addToPlaylist(playlist.id, songs())
-                Overlays.toast("Added to ${playlist.name}")
-                dismiss()
-            }
-        }
-        YouTubePlaylistItems(library) { playlist ->
-            YouTubePlaylists.add(playlist, songs())
-            dismiss()
-        }
-        SpotifyPlaylistItems(library) { playlist ->
-            com.convx.desktop.ui.screens.addToSpotifyPlaylist(playlist, songs())
-            dismiss()
-        }
+        PlaylistChoices(library, songs, dismiss)
         return
     }
     MenuItem("Shuffle", "shuffle") {

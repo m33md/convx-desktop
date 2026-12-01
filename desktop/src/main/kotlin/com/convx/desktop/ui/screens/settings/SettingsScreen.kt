@@ -50,6 +50,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -321,8 +322,10 @@ private fun SearchField(value: String, onValueChange: (String) -> Unit) {
                 singleLine = true,
                 textStyle = ConvxType.Body.copy(color = ConvxColors.Label),
                 cursorBrush = SolidColor(LocalAccent.current),
-                modifier = Modifier.fillMaxWidth(),
+                // So the window's Space-to-play and arrow keys leave the typing alone.
+                modifier = Modifier.fillMaxWidth().onFocusChanged { com.convx.desktop.ui.shell.UiState.typingFocusChanged("settings-search", it.isFocused) },
             )
+            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { com.convx.desktop.ui.shell.UiState.typingFocusChanged("settings-search", false) } }
         }
         if (value.isNotEmpty()) {
             Box(Modifier.size(22.dp).clip(CircleShape).rowPress({ onValueChange("") }), contentAlignment = Alignment.Center) {

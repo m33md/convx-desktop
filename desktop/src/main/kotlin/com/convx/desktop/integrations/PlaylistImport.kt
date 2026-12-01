@@ -71,9 +71,10 @@ object PlaylistImport {
 
     /**
      * One thing to import from Spotify; [playlist] null means Liked Songs. [add] are songs to put in
-     * its Convx copy once it's there, as "Add to playlist" does with a list that's only on Spotify.
+     * its Convx copy once it's there, as "Add to playlist" does with a list that's only on Spotify;
+     * [skip] are Spotify track ids left out of it, as "Remove from this playlist" does.
      */
-    data class SpotifySource(val playlist: SpotifyPlaylist?, val add: List<Song> = emptyList())
+    data class SpotifySource(val playlist: SpotifyPlaylist?, val add: List<Song> = emptyList(), val skip: Set<String> = emptySet())
 
     private val _state = MutableStateFlow<State>(State.Idle)
     val state: StateFlow<State> = _state.asStateFlow()
@@ -115,6 +116,7 @@ object PlaylistImport {
                     val title = source.playlist?.name ?: LikedTitle
                     _state.value = State.Loading("Spotify")
                     val tracks = (source.playlist?.let { SpotifyApi.playlistTracks(it.id) } ?: SpotifyApi.likedSongs()).getOrThrow()
+                        .filterNot { it.id in source.skip }
                     val songs = mutableListOf<Song>()
                     tracks.forEachIndexed { i, track ->
                         ensureActive()

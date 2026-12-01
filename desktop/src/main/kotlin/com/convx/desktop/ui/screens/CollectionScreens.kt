@@ -641,7 +641,29 @@ fun PlaylistScreen(id: String) {
                 if (songs.isEmpty()) {
                     item { MessageState("This playlist is empty", icon = "queue_music") }
                 } else {
-                    songTable(songs, playlist.title, "pl")
+                    // Your own playlist on YouTube Music: a song can be taken out of it on the account.
+                    songTable(
+                        songs,
+                        playlist.title,
+                        "pl",
+                        menuExtra = if (!playlist.isEditable) null else ({ _, song, dismiss ->
+                            val entry = song.setVideoId
+                            if (entry != null) {
+                                MenuItem("Remove from this playlist", "remove", destructive = true) {
+                                    dismiss()
+                                    scope.launch {
+                                        val done = withContext(Dispatchers.IO) { YouTube.removeFromPlaylist(playlist.id, song.id, entry) }
+                                        if (done.getOrNull()?.status?.value in 200..299) {
+                                            page.update { it.copy(songs = it.songs.filterNot { item -> item.setVideoId == entry }) }
+                                            Overlays.toast("Removed from ${playlist.title}")
+                                        } else {
+                                            Overlays.toast("YouTube Music didn't remove it. Try again in a moment.", "error")
+                                        }
+                                    }
+                                }
+                            }
+                        }),
+                    )
                 }
                 if (loadingMore) item { LoadingState() }
                 data.related?.takeIf { it.isNotEmpty() }?.let { related ->
