@@ -1,0 +1,13 @@
+19:53:43.543 I/Startup: Convx 1.2.3 on Mac OS X aarch64, Java 21.0.13.1, 94 GB free
+19:53:43.759 I/YouTube: Region US, language en (this PC: en-US)
+19:53:44.577 I/LocalCopies: Download folder: 0 songs, 0 read
+19:53:44.594 I/LocalMusic: Scanned 1 folders: 0 songs, 0 new, 0 gone, 0 read
+19:53:46.086 I/MacGlass: Using AppKit's Liquid Glass buttons
+19:53:48.566 I/MacSidebar: Using NSGlassEffectView (Liquid Glass)
+19:53:48.583 I/MacWindow: contentView AWTView subviews [NSVisualEffectView, AWTView, NSGlassEffectView, NSTitlebarContainerView] hidden=0 window=true layerBacked=1
+19:53:48.583 I/MacWindow: Native window material installed in a 1024x677 window
+19:53:48.644 I/MacGlass: Glass button nav:chevron_leftpx at 156.0,12.0 40.0x40.0
+19:53:48.654 I/MacGlass: Glass button nav:chevron_right_px at 204.0,12.0 40.0x40.0
+19:53:48.661 I/MacGlass: Glass button sidebar at 102.0,12.0 40.0x40.0
+19:53:48.667 I/MacGlass: Glass button party at 970.0,12.0 40.0x40.0
+19:53:49.848 I/MacMedia: macOS media controls on

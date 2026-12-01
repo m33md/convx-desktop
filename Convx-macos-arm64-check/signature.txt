@@ -1,0 +1,542 @@
+-- codesign -dv
+Executable=/Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app/Contents/MacOS/Convx
+Identifier=com.convx.desktop
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20500 size=658 flags=0x10002(adhoc,runtime) hashes=10+7 location=embedded
+Signature=adhoc
+Info.plist entries=15
+TeamIdentifier=not set
+Runtime Version=14.2.0
+Sealed Resources version=2 rules=13 files=419
+Internal requirements count=0 size=12
+-- codesign --verify --deep --strict
+/Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app: valid on disk
+/Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app: satisfies its Designated Requirement
+valid
+-- spctl (Gatekeeper)
+/Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app: rejected
+-- syspolicy_check distribution
+Checking distribution readiness on /Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app
+Checking certificate type for /Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app
+Passed developer ID certificate check
+Passed certificate-profile match check
+  Progress: 721012 / 303546368 = 0.002375
+  Progress: 1442025 / 303546368 = 0.004751
+  Progress: 2163038 / 303546368 = 0.007126
+  Progress: 2884051 / 303546368 = 0.009501
+  Progress: 3605063 / 303546368 = 0.011876
+  Progress: 4326076 / 303546368 = 0.014252
+  Progress: 5047089 / 303546368 = 0.016627
+  Progress: 5768102 / 303546368 = 0.019002
+  Progress: 6489114 / 303546368 = 0.021378
+  Progress: 7210127 / 303546368 = 0.023753
+  Progress: 7931140 / 303546368 = 0.026128
+  Progress: 8652153 / 303546368 = 0.028504
+  Progress: 9373166 / 303546368 = 0.030879
+  Progress: 10094179 / 303546368 = 0.033254
+  Progress: 10815192 / 303546368 = 0.035629
+  Progress: 11536205 / 303546368 = 0.038005
+  Progress: 12257216 / 303546368 = 0.040380
+  Progress: 12978229 / 303546368 = 0.042755
+  Progress: 13699242 / 303546368 = 0.045131
+  Progress: 14420255 / 303546368 = 0.047506
+  Progress: 15141268 / 303546368 = 0.049881
+  Progress: 15862280 / 303546368 = 0.052257
+  Progress: 16583293 / 303546368 = 0.054632
+  Progress: 17304306 / 303546368 = 0.057007
+  Progress: 18025320 / 303546368 = 0.059382
+  Progress: 18746332 / 303546368 = 0.061758
+  Progress: 19467344 / 303546368 = 0.064133
+  Progress: 20188358 / 303546368 = 0.066508
+  Progress: 20909370 / 303546368 = 0.068884
+  Progress: 21630384 / 303546368 = 0.071259
+  Progress: 22351396 / 303546368 = 0.073634
+  Progress: 23072410 / 303546368 = 0.076010
+  Progress: 23793422 / 303546368 = 0.078385
+  Progress: 24514432 / 303546368 = 0.080760
+  Progress: 25235446 / 303546368 = 0.083135
+  Progress: 25956458 / 303546368 = 0.085511
+  Progress: 26677472 / 303546368 = 0.087886
+  Progress: 27398484 / 303546368 = 0.090261
+  Progress: 28119496 / 303546368 = 0.092637
+  Progress: 28840510 / 303546368 = 0.095012
+  Progress: 29561522 / 303546368 = 0.097387
+  Progress: 30282536 / 303546368 = 0.099762
+  Progress: 31003548 / 303546368 = 0.102138
+  Progress: 31724560 / 303546368 = 0.104513
+  Progress: 32445574 / 303546368 = 0.106888
+  Progress: 33166586 / 303546368 = 0.109264
+  Progress: 33887600 / 303546368 = 0.111639
+  Progress: 34608612 / 303546368 = 0.114014
+  Progress: 35329624 / 303546368 = 0.116390
+  Progress: 36050640 / 303546368 = 0.118765
+  Progress: 36771652 / 303546368 = 0.121140
+  Progress: 37492664 / 303546368 = 0.123515
+  Progress: 38213676 / 303546368 = 0.125891
+  Progress: 38934688 / 303546368 = 0.128266
+  Progress: 39655700 / 303546368 = 0.130641
+  Progress: 40376716 / 303546368 = 0.133017
+  Progress: 41097724 / 303546368 = 0.135392
+  Progress: 41818740 / 303546368 = 0.137767
+  Progress: 42539752 / 303546368 = 0.140143
+  Progress: 43260768 / 303546368 = 0.142518
+  Progress: 43981776 / 303546368 = 0.144893
+  Progress: 44702792 / 303546368 = 0.147268
+  Progress: 45423804 / 303546368 = 0.149644
+  Progress: 46144820 / 303546368 = 0.152019
+  Progress: 46865828 / 303546368 = 0.154394
+  Progress: 47586844 / 303546368 = 0.156770
+  Progress: 48307856 / 303546368 = 0.159145
+  Progress: 49028864 / 303546368 = 0.161520
+  Progress: 49749880 / 303546368 = 0.163895
+  Progress: 50470892 / 303546368 = 0.166271
+  Progress: 51191904 / 303546368 = 0.168646
+  Progress: 51912916 / 303546368 = 0.171021
+  Progress: 52633932 / 303546368 = 0.173397
+  Progress: 53354944 / 303546368 = 0.175772
+  Progress: 54075956 / 303546368 = 0.178147
+  Progress: 54796968 / 303546368 = 0.180523
+  Progress: 55517984 / 303546368 = 0.182898
+  Progress: 56238992 / 303546368 = 0.185273
+  Progress: 56960008 / 303546368 = 0.187648
+  Progress: 57681020 / 303546368 = 0.190024
+  Progress: 58402036 / 303546368 = 0.192399
+  Progress: 59123044 / 303546368 = 0.194774
+  Progress: 59844060 / 303546368 = 0.197150
+  Progress: 60565072 / 303546368 = 0.199525
+  Progress: 61286084 / 303546368 = 0.201900
+  Progress: 62007096 / 303546368 = 0.204276
+  Progress: 62728112 / 303546368 = 0.206651
+  Progress: 63449120 / 303546368 = 0.209026
+  Progress: 64170132 / 303546368 = 0.211401
+  Progress: 64891148 / 303546368 = 0.213777
+  Progress: 65612160 / 303546368 = 0.216152
+  Progress: 66333172 / 303546368 = 0.218527
+  Progress: 67054184 / 303546368 = 0.220903
+  Progress: 67775200 / 303546368 = 0.223278
+  Progress: 68496208 / 303546368 = 0.225653
+  Progress: 69217224 / 303546368 = 0.228029
+  Progress: 69938232 / 303546368 = 0.230404
+  Progress: 70659248 / 303546368 = 0.232779
+  Progress: 71380264 / 303546368 = 0.235154
+  Progress: 72101280 / 303546368 = 0.237530
+  Progress: 72822288 / 303546368 = 0.239905
+  Progress: 73543304 / 303546368 = 0.242280
+  Progress: 74264312 / 303546368 = 0.244656
+  Progress: 74985328 / 303546368 = 0.247031
+  Progress: 75706336 / 303546368 = 0.249406
+  Progress: 76427352 / 303546368 = 0.251781
+  Progress: 77148360 / 303546368 = 0.254157
+  Progress: 77869376 / 303546368 = 0.256532
+  Progress: 78590392 / 303546368 = 0.258907
+  Progress: 79311400 / 303546368 = 0.261283
+  Progress: 80032416 / 303546368 = 0.263658
+  Progress: 80753432 / 303546368 = 0.266033
+  Progress: 81474440 / 303546368 = 0.268409
+  Progress: 82195448 / 303546368 = 0.270784
+  Progress: 82916464 / 303546368 = 0.273159
+  Progress: 83637480 / 303546368 = 0.275534
+  Progress: 84358488 / 303546368 = 0.277910
+  Progress: 85079504 / 303546368 = 0.280285
+  Progress: 85800520 / 303546368 = 0.282660
+  Progress: 86521536 / 303546368 = 0.285036
+  Progress: 87242536 / 303546368 = 0.287411
+  Progress: 87963552 / 303546368 = 0.289786
+  Progress: 88684568 / 303546368 = 0.292162
+  Progress: 89405584 / 303546368 = 0.294537
+  Progress: 90126592 / 303546368 = 0.296912
+  Progress: 90847608 / 303546368 = 0.299287
+  Progress: 91568624 / 303546368 = 0.301663
+  Progress: 92289640 / 303546368 = 0.304038
+  Progress: 93010640 / 303546368 = 0.306413
+  Progress: 93731656 / 303546368 = 0.308789
+  Progress: 94452672 / 303546368 = 0.311164
+  Progress: 95173688 / 303546368 = 0.313539
+  Progress: 95894696 / 303546368 = 0.315914
+  Progress: 96615712 / 303546368 = 0.318290
+  Progress: 97336720 / 303546368 = 0.320665
+  Progress: 98057728 / 303546368 = 0.323040
+  Progress: 98778744 / 303546368 = 0.325416
+  Progress: 99499760 / 303546368 = 0.327791
+  Progress: 100220776 / 303546368 = 0.330166
+  Progress: 100941784 / 303546368 = 0.332542
+  Progress: 101662800 / 303546368 = 0.334917
+  Progress: 102383808 / 303546368 = 0.337292
+  Progress: 103104824 / 303546368 = 0.339667
+  Progress: 103825832 / 303546368 = 0.342043
+  Progress: 104546848 / 303546368 = 0.344418
+  Progress: 105267864 / 303546368 = 0.346793
+  Progress: 105988880 / 303546368 = 0.349169
+  Progress: 106709888 / 303546368 = 0.351544
+  Progress: 107430896 / 303546368 = 0.353919
+  Progress: 108151912 / 303546368 = 0.356295
+  Progress: 108872928 / 303546368 = 0.358670
+  Progress: 109593936 / 303546368 = 0.361045
+  Progress: 110314952 / 303546368 = 0.363420
+  Progress: 111035968 / 303546368 = 0.365796
+  Progress: 111756984 / 303546368 = 0.368171
+  Progress: 112477984 / 303546368 = 0.370546
+  Progress: 113199000 / 303546368 = 0.372922
+  Progress: 113920016 / 303546368 = 0.375297
+  Progress: 114641024 / 303546368 = 0.377672
+  Progress: 115362040 / 303546368 = 0.380048
+  Progress: 116083056 / 303546368 = 0.382423
+  Progress: 116804072 / 303546368 = 0.384798
+  Progress: 117525072 / 303546368 = 0.387173
+  Progress: 118246088 / 303546368 = 0.389549
+  Progress: 118967104 / 303546368 = 0.391924
+  Progress: 119688120 / 303546368 = 0.394299
+  Progress: 120409128 / 303546368 = 0.396675
+  Progress: 121130144 / 303546368 = 0.399050
+  Progress: 121851160 / 303546368 = 0.401425
+  Progress: 122572168 / 303546368 = 0.403800
+  Progress: 123293176 / 303546368 = 0.406176
+  Progress: 124014192 / 303546368 = 0.408551
+  Progress: 124735208 / 303546368 = 0.410926
+  Progress: 125456224 / 303546368 = 0.413302
+  Progress: 126177232 / 303546368 = 0.415677
+  Progress: 126898240 / 303546368 = 0.418052
+  Progress: 127619256 / 303546368 = 0.420428
+  Progress: 128340264 / 303546368 = 0.422803
+  Progress: 129061280 / 303546368 = 0.425178
+  Progress: 129782296 / 303546368 = 0.427553
+  Progress: 130503312 / 303546368 = 0.429929
+  Progress: 131224320 / 303546368 = 0.432304
+  Progress: 131945328 / 303546368 = 0.434679
+  Progress: 132666344 / 303546368 = 0.437055
+  Progress: 133387360 / 303546368 = 0.439430
+  Progress: 134108368 / 303546368 = 0.441805
+  Progress: 134829376 / 303546368 = 0.444180
+  Progress: 135550400 / 303546368 = 0.446556
+  Progress: 136271408 / 303546368 = 0.448931
+  Progress: 136992416 / 303546368 = 0.451306
+  Progress: 137713440 / 303546368 = 0.453682
+  Progress: 138434448 / 303546368 = 0.456057
+  Progress: 139155472 / 303546368 = 0.458432
+  Progress: 139876464 / 303546368 = 0.460808
+  Progress: 140597488 / 303546368 = 0.463183
+  Progress: 141318496 / 303546368 = 0.465558
+  Progress: 142039520 / 303546368 = 0.467934
+  Progress: 142760528 / 303546368 = 0.470309
+  Progress: 143481536 / 303546368 = 0.472684
+  Progress: 144202560 / 303546368 = 0.475059
+  Progress: 144923552 / 303546368 = 0.477435
+  Progress: 145644576 / 303546368 = 0.479810
+  Progress: 146365584 / 303546368 = 0.482185
+  Progress: 147086608 / 303546368 = 0.484561
+  Progress: 147807616 / 303546368 = 0.486936
+  Progress: 148528624 / 303546368 = 0.489311
+  Progress: 149249648 / 303546368 = 0.491686
+  Progress: 149970656 / 303546368 = 0.494062
+  Progress: 150691664 / 303546368 = 0.496437
+  Progress: 151412672 / 303546368 = 0.498812
+  Progress: 152133680 / 303546368 = 0.501188
+  Progress: 152854704 / 303546368 = 0.503563
+  Progress: 153575712 / 303546368 = 0.505938
+  Progress: 154296720 / 303546368 = 0.508314
+  Progress: 155017744 / 303546368 = 0.510689
+  Progress: 155738752 / 303546368 = 0.513064
+  Progress: 156459776 / 303546368 = 0.515439
+  Progress: 157180784 / 303546368 = 0.517815
+  Progress: 157901792 / 303546368 = 0.520190
+  Progress: 158622800 / 303546368 = 0.522565
+  Progress: 159343808 / 303546368 = 0.524941
+  Progress: 160064832 / 303546368 = 0.527316
+  Progress: 160785840 / 303546368 = 0.529691
+  Progress: 161506864 / 303546368 = 0.532067
+  Progress: 162227872 / 303546368 = 0.534442
+  Progress: 162948880 / 303546368 = 0.536817
+  Progress: 163669888 / 303546368 = 0.539192
+  Progress: 164390896 / 303546368 = 0.541568
+  Progress: 165111920 / 303546368 = 0.543943
+  Progress: 165832928 / 303546368 = 0.546318
+  Progress: 166553952 / 303546368 = 0.548694
+  Progress: 167274960 / 303546368 = 0.551069
+  Progress: 167995984 / 303546368 = 0.553444
+  Progress: 168716976 / 303546368 = 0.555819
+  Progress: 169437984 / 303546368 = 0.558195
+  Progress: 170159008 / 303546368 = 0.560570
+  Progress: 170880016 / 303546368 = 0.562945
+  Progress: 171601040 / 303546368 = 0.565321
+  Progress: 172322048 / 303546368 = 0.567696
+  Progress: 173043072 / 303546368 = 0.570071
+  Progress: 173764080 / 303546368 = 0.572447
+  Progress: 174485072 / 303546368 = 0.574822
+  Progress: 175206096 / 303546368 = 0.577197
+  Progress: 175927104 / 303546368 = 0.579572
+  Progress: 176648128 / 303546368 = 0.581948
+  Progress: 177369136 / 303546368 = 0.584323
+  Progress: 178090160 / 303546368 = 0.586698
+  Progress: 178811168 / 303546368 = 0.589074
+  Progress: 179532160 / 303546368 = 0.591449
+  Progress: 180253184 / 303546368 = 0.593824
+  Progress: 180974192 / 303546368 = 0.596200
+  Progress: 181695216 / 303546368 = 0.598575
+  Progress: 182416224 / 303546368 = 0.600950
+  Progress: 183137248 / 303546368 = 0.603325
+  Progress: 183858256 / 303546368 = 0.605701
+  Progress: 184579280 / 303546368 = 0.608076
+  Progress: 185300272 / 303546368 = 0.610451
+  Progress: 186021280 / 303546368 = 0.612827
+  Progress: 186742304 / 303546368 = 0.615202
+  Progress: 187463312 / 303546368 = 0.617577
+  Progress: 188184336 / 303546368 = 0.619952
+  Progress: 188905344 / 303546368 = 0.622328
+  Progress: 189626352 / 303546368 = 0.624703
+  Progress: 190347376 / 303546368 = 0.627078
+  Progress: 191068368 / 303546368 = 0.629454
+  Progress: 191789392 / 303546368 = 0.631829
+  Progress: 192510400 / 303546368 = 0.634204
+  Progress: 193231424 / 303546368 = 0.636580
+  Progress: 193952432 / 303546368 = 0.638955
+  Progress: 194673440 / 303546368 = 0.641330
+  Progress: 195394464 / 303546368 = 0.643705
+  Progress: 196115456 / 303546368 = 0.646081
+  Progress: 196836480 / 303546368 = 0.648456
+  Progress: 197557488 / 303546368 = 0.650831
+  Progress: 198278512 / 303546368 = 0.653207
+  Progress: 198999520 / 303546368 = 0.655582
+  Progress: 199720528 / 303546368 = 0.657957
+  Progress: 200441552 / 303546368 = 0.660333
+  Progress: 201162560 / 303546368 = 0.662708
+  Progress: 201883568 / 303546368 = 0.665083
+  Progress: 202604576 / 303546368 = 0.667458
+  Progress: 203325600 / 303546368 = 0.669834
+  Progress: 204046608 / 303546368 = 0.672209
+  Progress: 204767616 / 303546368 = 0.674584
+  Progress: 205488640 / 303546368 = 0.676960
+  Progress: 206209648 / 303546368 = 0.679335
+  Progress: 206930672 / 303546368 = 0.681710
+  Progress: 207651664 / 303546368 = 0.684085
+  Progress: 208372688 / 303546368 = 0.686461
+  Progress: 209093696 / 303546368 = 0.688836
+  Progress: 209814704 / 303546368 = 0.691211
+  Progress: 210535728 / 303546368 = 0.693587
+  Progress: 211256736 / 303546368 = 0.695962
+  Progress: 211977760 / 303546368 = 0.698337
+  Progress: 212698752 / 303546368 = 0.700713
+  Progress: 213419776 / 303546368 = 0.703088
+  Progress: 214140784 / 303546368 = 0.705463
+  Progress: 214861792 / 303546368 = 0.707838
+  Progress: 215582816 / 303546368 = 0.710214
+  Progress: 216303824 / 303546368 = 0.712589
+  Progress: 217024848 / 303546368 = 0.714964
+  Progress: 217745856 / 303546368 = 0.717340
+  Progress: 218466848 / 303546368 = 0.719715
+  Progress: 219187872 / 303546368 = 0.722090
+  Progress: 219908880 / 303546368 = 0.724466
+  Progress: 220629904 / 303546368 = 0.726841
+  Progress: 221350912 / 303546368 = 0.729216
+  Progress: 222071936 / 303546368 = 0.731591
+  Progress: 222792944 / 303546368 = 0.733967
+  Progress: 223513968 / 303546368 = 0.736342
+  Progress: 224234960 / 303546368 = 0.738717
+  Progress: 224955968 / 303546368 = 0.741093
+  Progress: 225676992 / 303546368 = 0.743468
+  Progress: 226398000 / 303546368 = 0.745843
+  Progress: 227119024 / 303546368 = 0.748219
+  Progress: 227840032 / 303546368 = 0.750594
+  Progress: 228561056 / 303546368 = 0.752969
+  Progress: 229282048 / 303546368 = 0.755344
+  Progress: 230003056 / 303546368 = 0.757720
+  Progress: 230724080 / 303546368 = 0.760095
+  Progress: 231445088 / 303546368 = 0.762470
+  Progress: 232166112 / 303546368 = 0.764846
+  Progress: 232887120 / 303546368 = 0.767221
+  Progress: 233608144 / 303546368 = 0.769596
+  Progress: 234329152 / 303546368 = 0.771972
+  Progress: 235050144 / 303546368 = 0.774347
+  Progress: 235771168 / 303546368 = 0.776722
+  Progress: 236492176 / 303546368 = 0.779097
+  Progress: 237213200 / 303546368 = 0.781473
+  Progress: 237934208 / 303546368 = 0.783848
+  Progress: 238655232 / 303546368 = 0.786223
+  Progress: 239376240 / 303546368 = 0.788599
+  Progress: 240097232 / 303546368 = 0.790974
+  Progress: 240818256 / 303546368 = 0.793349
+  Progress: 241539264 / 303546368 = 0.795724
+  Progress: 242260288 / 303546368 = 0.798100
+  Progress: 242981296 / 303546368 = 0.800475
+  Progress: 243702320 / 303546368 = 0.802850
+  Progress: 244423328 / 303546368 = 0.805226
+  Progress: 245144336 / 303546368 = 0.807601
+  Progress: 245865344 / 303546368 = 0.809976
+  Progress: 246586352 / 303546368 = 0.812352
+  Progress: 247307376 / 303546368 = 0.814727
+  Progress: 248028384 / 303546368 = 0.817102
+  Progress: 248749408 / 303546368 = 0.819477
+  Progress: 249470416 / 303546368 = 0.821853
+  Progress: 250191424 / 303546368 = 0.824228
+  Progress: 250912448 / 303546368 = 0.826603
+  Progress: 251633440 / 303546368 = 0.828979
+  Progress: 252354464 / 303546368 = 0.831354
+  Progress: 253075472 / 303546368 = 0.833729
+  Progress: 253796480 / 303546368 = 0.836105
+  Progress: 254517504 / 303546368 = 0.838480
+  Progress: 255238512 / 303546368 = 0.840855
+  Progress: 255959536 / 303546368 = 0.843230
+  Progress: 256680528 / 303546368 = 0.845606
+  Progress: 257401552 / 303546368 = 0.847981
+  Progress: 258122560 / 303546368 = 0.850356
+  Progress: 258843568 / 303546368 = 0.852732
+  Progress: 259564592 / 303546368 = 0.855107
+  Progress: 260285600 / 303546368 = 0.857482
+  Progress: 261006624 / 303546368 = 0.859857
+  Progress: 261727632 / 303546368 = 0.862233
+  Progress: 262448640 / 303546368 = 0.864608
+  Progress: 263169648 / 303546368 = 0.866983
+  Progress: 263890656 / 303546368 = 0.869359
+  Progress: 264611680 / 303546368 = 0.871734
+  Progress: 265332688 / 303546368 = 0.874109
+  Progress: 266053712 / 303546368 = 0.876485
+  Progress: 266774720 / 303546368 = 0.878860
+  Progress: 267495744 / 303546368 = 0.881235
+  Progress: 268216736 / 303546368 = 0.883610
+  Progress: 268937760 / 303546368 = 0.885986
+  Progress: 269658752 / 303546368 = 0.888361
+  Progress: 270379776 / 303546368 = 0.890736
+  Progress: 271100800 / 303546368 = 0.893112
+  Progress: 271821824 / 303546368 = 0.895487
+  Progress: 272542816 / 303546368 = 0.897862
+  Progress: 273263808 / 303546368 = 0.900237
+  Progress: 273984832 / 303546368 = 0.902613
+  Progress: 274705856 / 303546368 = 0.904988
+  Progress: 275426880 / 303546368 = 0.907363
+  Progress: 276147872 / 303546368 = 0.909739
+  Progress: 276868896 / 303546368 = 0.912114
+  Progress: 277589920 / 303546368 = 0.914489
+  Progress: 278310944 / 303546368 = 0.916865
+  Progress: 279031936 / 303546368 = 0.919240
+  Progress: 279752928 / 303546368 = 0.921615
+  Progress: 280473952 / 303546368 = 0.923990
+  Progress: 281194976 / 303546368 = 0.926366
+  Progress: 281916000 / 303546368 = 0.928741
+  Progress: 282636992 / 303546368 = 0.931116
+  Progress: 283358016 / 303546368 = 0.933492
+  Progress: 284079040 / 303546368 = 0.935867
+  Progress: 284800032 / 303546368 = 0.938242
+  Progress: 285521056 / 303546368 = 0.940618
+  Progress: 286242048 / 303546368 = 0.942993
+  Progress: 286963072 / 303546368 = 0.945368
+  Progress: 287684096 / 303546368 = 0.947743
+  Progress: 288405120 / 303546368 = 0.950119
+  Progress: 289126112 / 303546368 = 0.952494
+  Progress: 289847104 / 303546368 = 0.954869
+  Progress: 290568128 / 303546368 = 0.957245
+  Progress: 291289152 / 303546368 = 0.959620
+  Progress: 292010176 / 303546368 = 0.961995
+  Progress: 292731168 / 303546368 = 0.964370
+  Progress: 293452192 / 303546368 = 0.966746
+  Progress: 294173216 / 303546368 = 0.969121
+  Progress: 294894208 / 303546368 = 0.971496
+  Progress: 295615232 / 303546368 = 0.973872
+  Progress: 296336224 / 303546368 = 0.976247
+  Progress: 297057248 / 303546368 = 0.978622
+  Progress: 297778272 / 303546368 = 0.980998
+  Progress: 298499296 / 303546368 = 0.983373
+  Progress: 299220288 / 303546368 = 0.985748
+  Progress: 299941312 / 303546368 = 0.988124
+  Progress: 300662336 / 303546368 = 0.990499
+  Progress: 301383328 / 303546368 = 0.992874
+  Progress: 302104352 / 303546368 = 0.995249
+  Progress: 302825344 / 303546368 = 0.997625
+  Progress: 303546368 / 303546368 = 1.000000
+
+  Top level policy match: none
+  Deep policy match: none
+App has failed one or more pre-distribution checks.
+---------------------------------------------------------------
+Adhoc Signed App
+    Severity: Warning 
+    Full Error: This app is adhoc signed. While it may run locally, adhoc 
+        signed apps are not suitable for distribution. 
+    Type: Distribution Error 
+    Suggested Fix: Sign the app with a valid Developer ID certificate for 
+        distribution. 
+    Documentation: 
+        https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution 
+    NSError.userInfo: ["SyspolicyCheckAdvice": Sign the app with a valid 
+        Developer ID certificate for distribution., 
+        "SyspolicyCheckAdditionalInformation": , 
+        "SyspolicyCheckDocumentationLink": 
+        https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution, 
+        "SyspolicyCheckLongError": This app is adhoc signed. While it may run 
+        locally, adhoc signed apps are not suitable for distribution., 
+        "SyspolicyCheckShortError": Adhoc Signed App, 
+        "SyspolicyCheckErrorLevel": Warning] 
+
+Notary Ticket Missing
+    File: main/app/Convx.app 
+    Severity: Fatal 
+    Full Error: A Notarization ticket is not stapled to this application. 
+    Type: Distribution Error 
+    Suggested Fix: If this application has already been uploaded to the Apple 
+        notary service, please make sure to attach the ticket with the `stapler 
+        staple` command. If not, please upload to the Apple notary service 
+        using Xcode or via `notarytool`. 
+    Documentation: 
+        https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution. 
+    NSError.userInfo: ["SyspolicyCheckAdvice": If this application has already 
+        been uploaded to the Apple notary service, please make sure to attach 
+        the ticket with the `stapler staple` command. If not, please upload to 
+        the Apple notary service using Xcode or via `notarytool`. , 
+        "SyspolicyCheckDocumentationLink": 
+        https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution., 
+        "SyspolicyCheckShortError": Notary Ticket Missing, 
+        "SyspolicyCheckErrorFile": 
+        /Users/runner/work/convx-desktop/convx-desktop/desktop/build/compose/binaries/main/app/Convx.app, 
+        "SyspolicyCheckErrorLevel": Fatal, 
+        "SyspolicyCheckAdditionalInformation": , "SyspolicyCheckLongError": A 
+        Notarization ticket is not stapled to this application.] 
+
+Internal Xprotect Error
+    Severity: Fatal 
+    Full Error: One or more files in your application triggered an Xprotect 
+        error. 
+    Type: Distribution Error 
+    Suggested Fix: Please take a sysdiagnose and file a Feedback using Feedback 
+        Assistant.app. 
+    Documentation: 
+    NSError.userInfo: ["SyspolicyCheckAdvice": Please take a sysdiagnose and 
+        file a Feedback using Feedback Assistant.app., 
+        "SyspolicyCheckAdditionalInformation": , 
+        "SyspolicyCheckDocumentationLink": , "SyspolicyCheckLongError": One or 
+        more files in your application triggered an Xprotect error., 
+        "SyspolicyCheckShortError": Internal Xprotect Error, 
+        "SyspolicyCheckErrorLevel": Fatal] 
+
+---------------------------------------------------------------
+App has failed one or more pre-distribution checks.
+---------------------------------------------------------------
+Adhoc Signed App
+    Severity: Warning 
+    Full Error: This app is adhoc signed. While it may run locally, adhoc 
+        signed apps are not suitable for distribution. 
+    Type: Distribution Error 
+    Suggested Fix: Sign the app with a valid Developer ID certificate for 
+        distribution. 
+    Documentation: 
+        https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution 
+
+Notary Ticket Missing
+    File: main/app/Convx.app 
+    Severity: Fatal 
+    Full Error: A Notarization ticket is not stapled to this application. 
+    Type: Distribution Error 
+    Suggested Fix: If this application has already been uploaded to the Apple 
+        notary service, please make sure to attach the ticket with the `stapler 
+        staple` command. If not, please upload to the Apple notary service 
+        using Xcode or via `notarytool`. 
+    Documentation: 
+        https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution. 
+
+Internal Xprotect Error
+    Severity: Fatal 
+    Full Error: One or more files in your application triggered an Xprotect 
+        error. 
+    Type: Distribution Error 
+    Suggested Fix: Please take a sysdiagnose and file a Feedback using Feedback 
+        Assistant.app. 
+    Documentation: 
+
+---------------------------------------------------------------
