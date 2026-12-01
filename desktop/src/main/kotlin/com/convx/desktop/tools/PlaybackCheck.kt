@@ -43,7 +43,7 @@ fun main(args: Array<String>) {
             "kJQP7kiw5Fk",
         )
     }
-    val dspOk = dspCheck() and libraryCheck() and partyCheck() and backupCheck() and playlistFileCheck() and downloadsCheck() and lyricsMenuCheck() and spicyLyricsReadCheck() and homeOrderCheck() and statsCheck() and sonicCheck() and autoMixCheck() and djEffectsCheck() and recognitionCheck() and streamFailureCheck() and modulesCheck() and hlsCheck()
+    val dspOk = dspCheck() and libraryCheck() and partyCheck() and backupCheck() and playlistFileCheck() and downloadsCheck() and lyricsMenuCheck() and spicyLyricsReadCheck() and homeOrderCheck() and statsCheck() and sonicCheck() and autoMixCheck() and loudnessCheck() and djEffectsCheck() and recognitionCheck() and streamFailureCheck() and modulesCheck() and hlsCheck()
     partyServerCheck()
     runBlocking(Dispatchers.IO) { initYouTube() }
     val playerCodeOk = playerCodeCheck()
@@ -1167,6 +1167,69 @@ private fun statsCheck(): Boolean {
     val all = com.convx.desktop.data.Library.listeningStats(0)
     expect("all time", all.songs.size == 3 && all.songs.last().value.id == "old", all.songs.map { it.value.id }.toString())
     com.convx.desktop.data.Library.applySync { it.copy(history = saved) }
+    return ok
+}
+
+/**
+ * Normalisation for files YouTube gives no loudness for: a stereo FLAC of a 1 kHz tone at -20 dBFS
+ * has to measure -20 LUFS (as BS.1770 says) and get +6 dB, and a 5.1 EAC3 file (a module's Dolby
+ * mix) has to be measured as it's heard, downmixed to stereo, and brought up past YouTube's +3 dB.
+ */
+private fun loudnessCheck(): Boolean {
+    var ok = true
+    fun expect(name: String, pass: Boolean, detail: String) {
+        if (!pass) ok = false
+        println("${if (pass) "PASS" else "FAIL"} loudness $name: $detail")
+    }
+    val dir = java.nio.file.Files.createTempDirectory("convx-loudness").toFile()
+    fun tone(name: String, format: String, codec: Int, channels: Int, rate: Int, amplitude: Double): java.io.File {
+        val file = java.io.File(dir, name)
+        val frames = rate * 12
+        val samples = ShortArray(frames * channels)
+        for (i in 0 until frames) {
+            val v = (amplitude * kotlin.math.sin(2 * Math.PI * 1000.0 * i / rate) * 32767).toInt().toShort()
+            for (c in 0 until channels) samples[i * channels + c] = v
+        }
+        org.bytedeco.javacv.FFmpegFrameRecorder(file, channels).apply {
+            this.format = format
+            sampleRate = rate
+            audioCodec = codec
+            if (codec == org.bytedeco.ffmpeg.global.avcodec.AV_CODEC_ID_EAC3) audioBitrate = 384_000
+            start()
+            recordSamples(rate, channels, java.nio.ShortBuffer.wrap(samples))
+            stop()
+            release()
+        }
+        return file
+    }
+    try {
+        val flac = tone("tone.flac", "flac", org.bytedeco.ffmpeg.global.avcodec.AV_CODEC_ID_FLAC, 2, 44_100, 0.1)
+        val measured = com.convx.desktop.player.Loudness.measure(flac)
+        val gain = measured?.let(com.convx.desktop.player.Loudness::gainDb)
+        expect(
+            "stereo FLAC",
+            measured != null && kotlin.math.abs(measured.lufs + 20.0) < 0.5 && gain != null && kotlin.math.abs(gain - 6.0) < 0.5,
+            "${measured?.lufs?.let { "%.2f".format(it) }} LUFS, gain ${gain?.let { "%+.2f".format(it) }} dB",
+        )
+        runCatching { tone("tone.eac3", "eac3", org.bytedeco.ffmpeg.global.avcodec.AV_CODEC_ID_EAC3, 6, 48_000, 0.05) }
+            .onSuccess { eac3 ->
+                val surround = com.convx.desktop.player.Loudness.measure(eac3)
+                val boost = surround?.let(com.convx.desktop.player.Loudness::gainDb)
+                expect(
+                    "5.1 EAC3",
+                    surround != null && boost != null && boost > 3.0 && surround.peak * com.convx.desktop.player.Loudness.amplitude(boost) <= 1.0,
+                    "${surround?.lufs?.let { "%.2f".format(it) }} LUFS, peak ${surround?.peak?.let { "%.3f".format(it) }}, gain ${boost?.let { "%+.2f".format(it) }} dB",
+                )
+            }
+            .onFailure { println("INFO loudness 5.1 EAC3: couldn't make a test file here (${it.message})") }
+        // Over the top of the peak: a quiet file with one full-scale click isn't raised into clipping.
+        val clicked = com.convx.desktop.player.Loudness.gainDb(com.convx.desktop.player.Loudness.Measured(-30.0, 0.9))
+        expect("peak limit", clicked in 0.0..0.5, "%+.2f dB".format(clicked))
+    } catch (e: Throwable) {
+        expect("measuring", false, "${e::class.simpleName}: ${e.message}")
+    } finally {
+        dir.deleteRecursively()
+    }
     return ok
 }
 

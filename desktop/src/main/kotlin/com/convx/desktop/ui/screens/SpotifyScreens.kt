@@ -67,6 +67,9 @@ private const val LikedKey = "liked"
 /** The Spotify list (its id, or [LikedKey]) you asked to edit, so its page can say how that's going. */
 private var editing by mutableStateOf<String?>(null)
 
+/** The song taken out of that list, when Remove is what made it a Convx playlist. */
+private var removedTitle: String? = null
+
 /**
  * Makes [playlist] (null for Liked Songs) a Convx playlist you can change, as Settings' Spotify
  * import would: its songs matched on YouTube Music, into the copy an earlier import made if there
@@ -78,7 +81,29 @@ fun editSpotifyPlaylist(playlist: SpotifyPlaylist?) {
         return
     }
     editing = playlist?.id ?: LikedKey
+    removedTitle = null
     PlaylistImport.importSpotify(listOf(PlaylistImport.SpotifySource(playlist)))
+}
+
+/**
+ * "Remove from this playlist" on a Spotify list (null for Liked Songs): Spotify's own lists can't
+ * be changed from here, so the list becomes a Convx playlist without [song] ([trackId] on
+ * Spotify), as Edit makes it, or loses the song from the copy it already has. Spotify itself is
+ * left as it is.
+ */
+fun removeFromSpotifyPlaylist(playlist: SpotifyPlaylist?, trackId: String, song: Song) {
+    PlaylistImport.copiesAmongYours(listOf(playlist)).first()?.let { copy ->
+        Library.removeFromPlaylist(copy.id, song.id)
+        Overlays.toast("Removed from ${copy.name}")
+        return
+    }
+    if (PlaylistImport.busy) {
+        Overlays.toast("Wait for the import that's running to finish", "error")
+        return
+    }
+    editing = playlist?.id ?: LikedKey
+    removedTitle = song.title
+    PlaylistImport.importSpotify(listOf(PlaylistImport.SpotifySource(playlist, skip = setOf(trackId))))
 }
 
 /** [editSpotifyPlaylist] for the playlist with [id] (null for Liked Songs), looked up first. */
@@ -163,6 +188,7 @@ fun SpotifyPlaylistScreen(id: String) {
         editKey = id,
         discKey = DiscTargets.spotify(id),
         onEdit = playlist?.let { { editSpotifyPlaylist(it) } },
+        onRemove = playlist?.let { list -> { track: SpotifyTrack, song: Song -> removeFromSpotifyPlaylist(list, track.id, song) } },
     )
 }
 
@@ -195,6 +221,7 @@ fun SpotifyLikedScreen() {
         editKey = LikedKey,
         discKey = DiscTargets.spotify(null),
         onEdit = { editSpotifyPlaylist(null) },
+        onRemove = { track, song -> removeFromSpotifyPlaylist(null, track.id, song) },
     )
 }
 
@@ -211,7 +238,13 @@ private fun OpenCopy(from: Screen, key: String, copy: LocalPlaylist) {
             val skipped = (PlaylistImport.state.value as? PlaylistImport.State.Done)?.skipped ?: 0
             PlaylistImport.dismiss()
             val missing = if (skipped > 0) " ${pluralize(skipped, "song")} had no match on YouTube Music." else ""
-            Overlays.toast("You can edit ${copy.name} now.$missing", "edit")
+            val removed = removedTitle
+            removedTitle = null
+            if (removed != null) {
+                Overlays.toast("Removed \"$removed\". ${copy.name} is a Convx playlist now; your Spotify stays as it is.$missing", "remove")
+            } else {
+                Overlays.toast("You can edit ${copy.name} now.$missing", "edit")
+            }
         }
         navigator.replace(from, Screen.LocalPlaylist(copy.id))
     }
@@ -231,6 +264,8 @@ private fun SpotifyTrackPage(
     editKey: String,
     discKey: String,
     onEdit: (() -> Unit)?,
+    /** Takes a song out: the list becomes a Convx playlist without it. */
+    onRemove: ((SpotifyTrack, Song) -> Unit)?,
 ) {
     val playback = LocalPlayback.current
     // Songs swap their Spotify ids for YouTube Music ones as they're matched, so rows follow the matches.
@@ -275,7 +310,19 @@ private fun SpotifyTrackPage(
                 tracks != null && tracks.isEmpty() -> item {
                     MessageState("Nothing to play here", "This list has no songs Convx can match, like local files or podcasts.", icon = "spotify")
                 }
-                tracks != null -> songTable(songs, title, keyPrefix)
+                tracks != null -> songTable(
+                    songs,
+                    title,
+                    keyPrefix,
+                    menuExtra = if (onRemove == null) null else ({ i, song, dismiss ->
+                        tracks.getOrNull(i)?.let { track ->
+                            MenuItem("Remove from this playlist", "remove", destructive = true) {
+                                dismiss()
+                                onRemove(track, song)
+                            }
+                        }
+                    }),
+                )
                 error != null -> item {
                     MessageState("Couldn't load this from Spotify", friendlyError(error), icon = "spotify", actionText = "Try again", onAction = onRetry)
                 }

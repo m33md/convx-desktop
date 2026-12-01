@@ -372,6 +372,8 @@ object Downloads {
             module = stream.module,
         )
         store.update { it + (song.id to entry) }
+        // A module's copy has no loudness from YouTube: measure it now, so it plays at the right level.
+        if (stream.loudnessDb == null && com.convx.desktop.data.AppSettings.value.normalizeAudio) Loudness.warm(file)
     }
 
     /** Where swapping YouTube downloads for the modules' copies is: how many are checked, of how many. */

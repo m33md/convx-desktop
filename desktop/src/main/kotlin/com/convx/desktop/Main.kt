@@ -16,6 +16,7 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
@@ -173,15 +174,6 @@ private fun start() {
                 undecorated = com.convx.desktop.integrations.MacWindow.isMac,
                 transparent = com.convx.desktop.integrations.MacWindow.isMac,
                 onPreviewKeyEvent = { shortcut(it, navigator) },
-                onKeyEvent = { event ->
-                    // A text field takes the typed space but lets the key press through, so check.
-                    if (event.type == KeyEventType.KeyDown && event.key == Key.Spacebar && !event.isCtrlPressed && UiState.typingIn == null) {
-                        PlayerController.togglePlay()
-                        true
-                    } else {
-                        false
-                    }
-                },
             ) {
                 LaunchedEffect(Unit) {
                     com.convx.desktop.core.SingleInstance.window = window
@@ -377,6 +369,10 @@ private fun minimumWindowSize(): Dimension {
 
 /** Window-wide shortcuts, Spotify's set where it has one. */
 private fun shortcut(event: KeyEvent, navigator: Navigator): Boolean {
+    // Space's release too, or the button that has the keyboard would still take it as a click.
+    if (event.type == KeyEventType.KeyUp && event.key == Key.Spacebar && !event.isCtrlPressed && UiState.typingIn == null &&
+        com.convx.desktop.ui.components.OpenMenus.count == 0 && !com.convx.desktop.ui.studio.DiscEditor.isOpen
+    ) return true
     if (event.type != KeyEventType.KeyDown) return false
     // The DIY editor's own keys (Esc, undo, redo, save, delete) come first while it's open.
     if (com.convx.desktop.ui.player.DiyEditor.key(event)) return true
@@ -391,6 +387,20 @@ private fun shortcut(event: KeyEvent, navigator: Navigator): Boolean {
             Key.DirectionRight -> { Replay.go(Replay.page + 1); true }
             Key.Spacebar -> { Replay.stopped = !Replay.stopped; true }
             Key.M -> { Replay.toggleMute(); true }
+            else -> false
+        }
+        if (handled) return true
+    }
+    // Space plays and pauses, Up and Down change the volume, Left and Right go to the previous and
+    // next song, before any button can take them: a clicked button keeps the keyboard, and Space
+    // used to press it again (Discord report). A text field or an open menu keeps its own keys.
+    if (!ctrl && !event.isAltPressed && !event.isMetaPressed && UiState.typingIn == null && com.convx.desktop.ui.components.OpenMenus.count == 0) {
+        val handled = when (event.key) {
+            Key.Spacebar -> { PlayerController.togglePlay(); true }
+            Key.DirectionUp -> { PlayerController.setVolume((PlayerController.state.value.volume + 0.05f).coerceAtMost(1f)); true }
+            Key.DirectionDown -> { PlayerController.setVolume((PlayerController.state.value.volume - 0.05f).coerceAtLeast(0f)); true }
+            Key.DirectionLeft -> if (event.isShiftPressed) false else { PlayerController.previous(); true }
+            Key.DirectionRight -> if (event.isShiftPressed) false else { PlayerController.next(); true }
             else -> false
         }
         if (handled) return true
