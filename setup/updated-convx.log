@@ -1,0 +1,357 @@
+19:52:08.902 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 1QV6tiMFM6fSOKOGLMHYYg
+19:52:08.912 I/SpicyLyrics: Line lyrics from spotify for x
+19:52:08.916 I/SpicyLyrics: Static lyrics from apple_music for x
+19:52:10.360 I/AutoMix: Measured check-automix-a in 332ms: 120.0 BPM (0.82), A minor, intro ends 16.7s, outro 76.7s
+19:52:10.602 I/AutoMix: Measured check-automix-b in 242ms: 124.0 BPM (0.77), D minor, intro ends 16.2s, outro 78.1s
+19:52:13.521 W/AudioCache: Download of ci-refused via CI failed at 0/-1 (28544 MB free)
+com.convx.desktop.player.AudioCache$HttpStatusException: HTTP 403
+	at com.convx.desktop.player.AudioCache$Download.fetch(AudioCache.kt:580)
+	at com.convx.desktop.player.AudioCache$Download.run(AudioCache.kt:411)
+	at com.convx.desktop.player.AudioCache$Download.start$lambda$0(AudioCache.kt:361)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)
+19:52:13.551 W/AudioCache: ci-renew: HTTP 403 at 1048576/3145851 via CI; carrying on via CI fresh
+19:52:18.327 I/YouTube: Region US, language en (this PC: en-US)
+19:52:23.060 I/StreamResolver: 4NRXx6U8ABQ: ANDROID_VR 1.43.32 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:23.202 I/StreamResolver: 4NRXx6U8ABQ: VISIONOS 0.1 -> UNPLAYABLE (Sign in to confirm you’re not a bot)
+19:52:23.395 I/StreamResolver: 4NRXx6U8ABQ: IOS 21.03.1 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:23.519 I/StreamResolver: 4NRXx6U8ABQ: ANDROID_VR 1.61.48 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:23.651 I/StreamResolver: 4NRXx6U8ABQ: ANDROID_VR 1.65.10 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:23.722 I/StreamResolver: 4NRXx6U8ABQ: TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0 -> ERROR (YouTube is no longer supported in this application or device.)
+19:52:23.860 I/StreamResolver: 4NRXx6U8ABQ: ANDROID_VR 1.61.48 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:23.989 I/StreamResolver: 4NRXx6U8ABQ: ANDROID 21.03.38 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:23.992 W/StreamResolver: 4NRXx6U8ABQ: no client gave a stream (last: Sign in to confirm you’re not a bot; 7 of 8 asked for a bot check, signed out)
+19:52:23.993 E/PlaybackCheck: Failed 4NRXx6U8ABQ
+java.lang.IllegalStateException: YouTube wants to make sure you're not a bot. Sign in to YouTube Music in Settings so Convx can play through your account.
+	at com.convx.desktop.player.StreamResolver$resolve$2.invokeSuspend(StreamResolver.kt:334)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+19:52:24.059 I/StreamResolver: fHI8X4OXluQ: TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0 -> ERROR (YouTube is no longer supported in this application or device.)
+19:52:24.201 I/StreamResolver: fHI8X4OXluQ: ANDROID_VR 1.43.32 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:24.329 I/StreamResolver: fHI8X4OXluQ: VISIONOS 0.1 -> UNPLAYABLE (Sign in to confirm you’re not a bot)
+19:52:24.476 I/StreamResolver: fHI8X4OXluQ: IOS 21.03.1 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:24.609 I/StreamResolver: fHI8X4OXluQ: ANDROID_VR 1.61.48 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:24.745 I/StreamResolver: fHI8X4OXluQ: ANDROID_VR 1.65.10 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:24.885 I/StreamResolver: fHI8X4OXluQ: ANDROID_VR 1.61.48 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.015 I/StreamResolver: fHI8X4OXluQ: ANDROID 21.03.38 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.015 W/StreamResolver: fHI8X4OXluQ: no client gave a stream (last: Sign in to confirm you’re not a bot; 7 of 8 asked for a bot check, signed out)
+19:52:25.016 E/PlaybackCheck: Failed fHI8X4OXluQ
+java.lang.IllegalStateException: YouTube wants to make sure you're not a bot. Sign in to YouTube Music in Settings so Convx can play through your account.
+	at com.convx.desktop.player.StreamResolver$resolve$2.invokeSuspend(StreamResolver.kt:334)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+19:52:25.087 I/StreamResolver: kJQP7kiw5Fk: TVHTML5_SIMPLY_EMBEDDED_PLAYER 2.0 -> ERROR (YouTube is no longer supported in this application or device.)
+19:52:25.211 I/StreamResolver: kJQP7kiw5Fk: ANDROID_VR 1.43.32 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.331 I/StreamResolver: kJQP7kiw5Fk: VISIONOS 0.1 -> UNPLAYABLE (Sign in to confirm you’re not a bot)
+19:52:25.475 I/StreamResolver: kJQP7kiw5Fk: IOS 21.03.1 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.615 I/StreamResolver: kJQP7kiw5Fk: ANDROID_VR 1.61.48 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.730 I/StreamResolver: kJQP7kiw5Fk: ANDROID_VR 1.65.10 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.857 I/StreamResolver: kJQP7kiw5Fk: ANDROID_VR 1.61.48 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.986 I/StreamResolver: kJQP7kiw5Fk: ANDROID 21.03.38 -> LOGIN_REQUIRED (Sign in to confirm you’re not a bot)
+19:52:25.986 W/StreamResolver: kJQP7kiw5Fk: no client gave a stream (last: Sign in to confirm you’re not a bot; 7 of 8 asked for a bot check, signed out)
+19:52:25.986 E/PlaybackCheck: Failed kJQP7kiw5Fk
+java.lang.IllegalStateException: YouTube wants to make sure you're not a bot. Sign in to YouTube Music in Settings so Convx can play through your account.
+	at com.convx.desktop.player.StreamResolver$resolve$2.invokeSuspend(StreamResolver.kt:334)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+19:52:32.111 I/LocalCopies: Download folder: 1 songs, 1 read
+19:52:32.206 I/LocalCopies: Blinding Lights (Official Video) plays from your file (flac)
+19:52:32.381 I/BrowserSignIn: Opening Microsoft Edge (msedge.exe, Chromium) for Google sign-in
+19:52:56.106 I/BrowserSignIn: Read 6 cookies, visitor data found, data sync id found
+19:52:57.237 I/BrowserSignIn: Opening Opera GX Stable (opera.exe, Chromium) for Google sign-in
+19:53:24.989 I/BrowserSignIn: Read 6 cookies, visitor data found, data sync id found
+19:53:28.481 I/BrowserSignIn: Opening Mozilla Firefox (firefox.exe, Firefox) for Google sign-in
+19:53:51.013 I/BrowserSignIn: Read 4 cookies, visitor data found, data sync id found
+19:53:51.373 I/BrowserSignIn: Opening Google Chrome (chrome.exe, Chromium) for Google sign-in
+19:54:14.712 I/BrowserSignIn: Read 6 cookies, visitor data found, data sync id found
+19:54:34.878 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 4PTG3Z6ehGkBFwjybzWkR8
+19:54:35.007 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 1QV6tiMFM6fSOKOGLMHYYg
+19:54:37.604 I/MediaControls: Windows media controls on
+19:54:37.713 I/MediaControls: Taskbar buttons on, 3 of 3 pictures, dark glyphs for a light taskbar
+19:54:39.120 I/MediaControls: NEXT from media key
+19:54:39.122 I/MediaControls: TOGGLE from taskbar
+19:54:39.130 I/MediaControls: NEXT from media key
+19:54:52.151 I/YouTube: Region US, language en (this PC: en-US)
+19:55:16.843 I/Snapshots: Wrote 01-home.png
+19:55:23.140 I/Snapshots: Wrote 01b-home-chip.png
+19:55:33.922 I/Snapshots: Wrote 02-search.png
+19:55:36.097 I/Snapshots: Wrote 02a-radio-empty.png
+19:55:46.514 I/Snapshots: Wrote 03-search-results.png
+19:55:56.854 I/Snapshots: Wrote 04-album.png
+19:56:07.281 I/Snapshots: Wrote 05-artist.png
+19:56:17.647 I/Snapshots: Wrote 06-playlist.png
+19:56:21.895 I/Snapshots: Wrote 07-settings.png
+19:56:24.161 I/Snapshots: Wrote 07b-settings-accounts.png
+19:56:27.541 I/Snapshots: Wrote 07c-settings-discord.png
+19:56:30.870 I/Snapshots: Wrote 07d-settings-glass.png
+19:56:33.131 I/Snapshots: Wrote 07da-settings-appearance.png
+19:56:35.403 I/Snapshots: Wrote 07db-settings-font.png
+19:56:37.681 I/Snapshots: Wrote 07dc-settings-font-outfit.png
+19:56:39.956 I/Snapshots: Wrote 07dd-settings-layout-home.png
+19:56:42.198 I/Snapshots: Wrote 07de-settings-home-order.png
+19:56:44.446 I/Snapshots: Wrote 07e-settings-playback.png
+19:56:47.749 I/Snapshots: Wrote 07f-settings-eq.png
+19:56:50.089 I/Snapshots: Wrote 07g-settings-eq-advanced.png
+19:56:52.426 I/Snapshots: Wrote 07ga-settings-automix.png
+19:56:54.723 I/Snapshots: Wrote 07h-settings-lastfm.png
+19:56:56.989 I/Snapshots: Wrote 07i-settings-youtube.png
+19:56:59.393 I/Snapshots: Wrote 07j-apple-import.png
+19:57:01.823 I/Snapshots: Wrote 07k-settings-folders.png
+19:57:04.059 I/Snapshots: Wrote 07l-settings-network.png
+19:57:06.281 I/Snapshots: Wrote 07la-settings-privacy-hub.png
+19:57:08.592 I/Snapshots: Wrote 07lb-settings-backup.png
+19:57:13.906 I/Snapshots: Wrote 07lc-settings-updates.png
+19:57:16.187 I/Snapshots: Wrote 07ld-settings-privacy.png
+19:57:20.572 I/Snapshots: Wrote 07le-settings-storage.png
+19:57:23.056 I/Snapshots: Wrote 07lc-csv-columns.png
+19:57:27.264 I/Snapshots: Wrote 07m-party.png
+19:57:27.516 I/Party: In party A3U5TS as host
+19:57:57.541 I/Snapshots: Wrote 07n-party-in.png
+19:58:10.425 I/Snapshots: Wrote 08-explore.png
+19:58:26.341 I/Snapshots: Wrote 08a-moods.png
+19:58:26.415 I/Lyrics: PaxSenix: Musixmatch: nothing after 21 ms
+19:58:26.415 I/Lyrics: PaxSenix: Spotify: nothing after 21 ms
+19:58:26.417 I/Lyrics: PaxSenix: Musixmatch: nothing after 42 ms
+19:58:26.416 I/Lyrics: PaxSenix: Spotify: nothing after 42 ms
+19:58:26.683 I/Lyrics: SimpMusic: nothing after 308 ms
+19:58:26.696 I/Lyrics: YouTube Subtitle: nothing after 321 ms
+19:58:26.707 I/Lyrics: YouTube Subtitle: nothing after 333 ms
+19:58:26.711 I/Lyrics: SimpMusic: nothing after 337 ms
+19:58:26.741 I/Lyrics: Better Lyrics: nothing after 366 ms
+19:58:26.745 I/Lyrics: BetterLyrics Portato: nothing after 371 ms
+19:58:26.769 I/Lyrics: LRCLIB: lines after 395 ms
+19:58:26.775 I/Lyrics: Genius: nothing after 401 ms
+19:58:26.801 I/Lyrics: Genius: nothing after 426 ms
+19:58:26.817 I/Lyrics: BetterLyrics Portato: words after 442 ms
+19:58:26.847 I/Lyrics: LRCLIB: nothing after 473 ms
+19:58:26.857 I/Lyrics: Better Lyrics: words after 483 ms
+19:58:26.865 I/Lyrics: Unison: nothing after 490 ms
+19:58:26.888 I/Lyrics: Unison: words after 514 ms
+19:58:26.922 I/Lyrics: Musixmatch: nothing after 548 ms
+19:58:26.926 I/Lyrics: lrc.red: nothing after 551 ms
+19:58:26.943 I/Lyrics: Musixmatch: nothing after 568 ms
+19:58:26.944 I/Lyrics: BiniLyrics: nothing after 571 ms
+19:58:27.006 I/Lyrics: LyricsPlus: words after 631 ms
+19:58:27.008 I/Lyrics: BiniLyrics: lines after 634 ms
+19:58:27.048 I/Lyrics: Megalobiz: nothing after 673 ms
+19:58:27.048 I/Lyrics: Megalobiz: nothing after 674 ms
+19:58:27.071 I/Lyrics: lrc.red: words after 696 ms
+19:58:27.641 I/Lyrics: YouTube Music: nothing after 1266 ms
+19:58:27.652 I/Lyrics: YouTube Music: plain after 1277 ms
+19:58:27.890 I/Lyrics: LyricsPlus: nothing after 1515 ms
+19:58:28.238 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 0VjIjW4GlUZAMYd2vXMi3b
+19:58:28.239 I/Lyrics: Spicy Lyrics: nothing after 1865 ms
+19:58:28.241 I/Lyrics: Spicy Lyrics: words after 1867 ms
+19:58:29.069 I/Lyrics: KuGou: lines after 2694 ms
+19:58:31.616 I/Lyrics: PaxSenix: nothing after 5241 ms
+19:58:36.973 I/Snapshots: Wrote 09-home-playing.png
+19:58:39.722 I/Snapshots: Wrote 09a-queue-conflict.png
+19:58:46.095 I/Snapshots: Wrote 10-artist-playing.png
+19:58:54.882 I/Snapshots: Wrote 10a-now-playing-panel.png
+19:58:59.788 I/Snapshots: Wrote 10b-now-playing-panel-home.png
+19:59:02.527 I/Snapshots: Wrote 10c-now-playing-panel-queue.png
+19:59:06.880 I/Snapshots: Wrote 11-library-artists.png
+19:59:19.260 I/Snapshots: Wrote 12-full-player-lyrics.png
+19:59:22.636 I/Snapshots: Wrote 12b-full-player-lyrics-fullscreen.png
+19:59:27.168 I/Snapshots: Wrote 13-full-player-queue.png
+19:59:31.600 I/Snapshots: Wrote 13a-player-v2.png
+19:59:40.166 I/Snapshots: Wrote 13b-player-card-glow.png
+19:59:45.670 I/Snapshots: Wrote 13c-player-vinyl-blur.png
+19:59:50.472 I/Snapshots: Wrote 13d-player-clover-mesh.png
+19:59:55.331 I/Snapshots: Wrote 13e-player-apple.png
+20:00:02.033 I/Snapshots: Wrote 13f-player-v2-hero-lyrics.png
+20:00:06.628 I/Snapshots: Wrote 13g-lyrics-apple-center.png
+20:00:11.432 I/Snapshots: Wrote 13h-lyrics-karaoke-apple.png
+20:00:16.000 I/Snapshots: Wrote 13i-lyrics-v2-fluid.png
+20:00:20.983 I/Snapshots: Wrote 13j-lyrics-metro-blur-right.png
+20:00:25.514 I/Snapshots: Wrote 13k-lyrics-chord-serif.png
+20:00:30.114 I/Snapshots: Wrote 13l-lyrics-translated.png
+20:00:33.460 I/Snapshots: Wrote 13m-lyrics-menu.png
+20:00:35.947 I/Snapshots: Wrote 13n-lyrics-offset.png
+20:00:36.197 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 0VjIjW4GlUZAMYd2vXMi3b
+20:00:46.373 I/Snapshots: Wrote 13o-lyrics-search.png
+20:00:49.826 I/Snapshots: Wrote 13p-player-hidden-artwork.png
+20:00:58.231 I/Snapshots: Wrote 13q-player-comments.png
+20:01:02.440 I/Snapshots: Wrote 13r-ambient.png
+20:01:04.939 I/Snapshots: Wrote 13s-tempo-pitch.png
+20:01:09.385 I/Snapshots: Wrote 13t-player-diy.png
+20:01:12.789 I/Snapshots: Wrote 13u-diy-editor.png
+20:01:14.828 W/Loudness: Couldn't measure J7p4bzqLvCw.m4a: avformat_open_input() error -1094995529: Could not open input "C:\Users\runneradmin\AppData\Roaming\Convx\downloads\J7p4bzqLvCw.m4a". (Has setFormat() been called?) (For more details, make sure FFmpegLogCallback.set() has been called.)
+20:01:15.034 W/Loudness: Couldn't measure o43r3YmRlkI.m4a: avformat_open_input() error -1094995529: Could not open input "C:\Users\runneradmin\AppData\Roaming\Convx\downloads\o43r3YmRlkI.m4a". (Has setFormat() been called?) (For more details, make sure FFmpegLogCallback.set() has been called.)
+20:01:15.182 W/Loudness: Couldn't measure tEeK40cjmkw.m4a: avformat_open_input() error -1094995529: Could not open input "C:\Users\runneradmin\AppData\Roaming\Convx\downloads\tEeK40cjmkw.m4a". (Has setFormat() been called?) (For more details, make sure FFmpegLogCallback.set() has been called.)
+20:01:38.610 I/Snapshots: Wrote 20-home-feed.png
+20:01:42.421 I/Snapshots: Wrote 20a-home-feed-down.png
+20:01:51.139 I/Snapshots: Wrote 21-stats.png
+20:01:54.773 I/Snapshots: Wrote 21a-stats-months.png
+20:02:03.993 I/Snapshots: Wrote 21b-replay-intro.png
+20:02:08.579 I/Snapshots: Wrote 21c-replay-minutes.png
+20:02:13.768 I/Snapshots: Wrote 21d-replay-top-song.png
+20:02:18.644 I/Snapshots: Wrote 21e-replay-top-artists.png
+20:02:23.952 I/Snapshots: Wrote 21f-replay-summary.png
+20:02:28.293 I/Snapshots: Wrote 22-my-top.png
+20:02:32.533 I/Snapshots: Wrote 22a-uploaded.png
+20:02:38.918 I/Snapshots: Wrote 24-radio.png
+20:02:49.165 I/Snapshots: Wrote 24a-radio-station.png
+20:02:51.560 I/Snapshots: Wrote 25-recognition.png
+20:02:55.985 I/Snapshots: Wrote 25a-recognition-history.png
+20:03:01.427 I/Snapshots: Wrote 26-profile.png
+20:03:04.617 I/Snapshots: Wrote 23-ai-dj.png
+20:03:16.981 I/Snapshots: Wrote 23a-ai-dj-set.png
+20:03:19.446 I/Snapshots: Wrote 23b-track-insights.png
+20:03:27.876 I/Snapshots: Wrote 14-library.png
+20:03:34.114 I/Snapshots: Wrote 15-liked.png
+20:03:40.449 I/Snapshots: Wrote 16-local-playlist.png
+20:03:44.988 I/Snapshots: Wrote 16a-playlist-picture.png
+20:03:51.621 I/Snapshots: Wrote 27-disc-studio.png
+20:03:56.448 I/Snapshots: Wrote 27a-disc-editor.png
+20:04:00.116 I/Snapshots: Wrote 27b-disc-editor-stickers.png
+20:04:03.758 I/Snapshots: Wrote 27c-disc-editor-as-cover.png
+20:04:08.221 I/Snapshots: Wrote 27d-playlist-disc-cover.png
+20:04:12.600 I/Snapshots: Wrote 16b-downloads.png
+20:04:17.327 I/Snapshots: Wrote 17-sidebar-collapsed.png
+20:04:21.198 I/Snapshots: Wrote 18-song-menu.png
+20:04:27.498 I/Snapshots: Wrote 19-settings-player-design.png
+20:04:29.971 I/Snapshots: Wrote 19a-settings-player-hub.png
+20:04:35.449 I/Snapshots: Wrote 19b-settings-lyrics-style.png
+20:04:38.928 I/Snapshots: Wrote 19c-settings-lyrics-effects.png
+20:04:41.369 I/Snapshots: Wrote 19d-settings-lyrics-text.png
+20:04:43.850 I/Snapshots: Wrote 19e-settings-lyrics-sources.png
+20:04:46.320 I/Snapshots: Wrote 19f-settings-romanization.png
+20:04:48.756 I/Snapshots: Wrote 19g-settings-ai-translation.png
+20:04:51.238 I/Snapshots: Wrote 19h-settings-library-hub.png
+20:04:54.531 I/Snapshots: Wrote 19i-settings-controls-layout.png
+20:04:58.136 I/Snapshots: Wrote 19j-settings-popup.png
+20:05:02.925 I/Snapshots: Wrote 14b-library-four-columns.png
+20:05:06.425 I/Snapshots: Wrote 19k-settings-player-icons.png
+20:05:09.692 I/Snapshots: Wrote 19l-player-custom-icons.png
+20:05:11.974 I/Snapshots: Wrote 19m-preset-save.png
+20:05:17.265 I/Snapshots: Wrote 19n-presets.png
+20:05:19.126 I/Snapshots: Wrote 19o-glass-hover-90ms.png
+20:05:21.608 I/Snapshots: Wrote 19o-glass-hover-250ms.png
+20:05:27.761 I/Snapshots: Wrote 19o-glass-hover-700ms.png
+20:05:33.984 I/Snapshots: Wrote 30-940x600-home.png
+20:05:38.181 I/Snapshots: Wrote 30-940x600-search-results.png
+20:05:42.370 I/Snapshots: Wrote 30-940x600-album.png
+20:05:46.582 I/Snapshots: Wrote 30-940x600-artist.png
+20:05:50.835 I/Snapshots: Wrote 30-940x600-playlist.png
+20:05:55.135 I/Snapshots: Wrote 30-940x600-explore.png
+20:05:58.424 I/Snapshots: Wrote 30-940x600-library.png
+20:06:01.657 I/Snapshots: Wrote 30-940x600-stats.png
+20:06:03.831 I/Snapshots: Wrote 30-940x600-settings.png
+20:06:07.114 I/Snapshots: Wrote 30-940x600-now-playing-panel.png
+20:06:10.236 I/Snapshots: Wrote 30-940x600-player.png
+20:06:13.431 I/Snapshots: Wrote 30-940x600-player-lyrics.png
+20:06:15.573 I/Snapshots: Wrote 30-940x600-player-queue.png
+20:06:22.075 I/Snapshots: Wrote 30-1280x688-home.png
+20:06:26.385 I/Snapshots: Wrote 30-1280x688-search-results.png
+20:06:30.697 I/Snapshots: Wrote 30-1280x688-album.png
+20:06:35.071 I/Snapshots: Wrote 30-1280x688-artist.png
+20:06:39.480 I/Snapshots: Wrote 30-1280x688-playlist.png
+20:06:43.933 I/Snapshots: Wrote 30-1280x688-explore.png
+20:06:47.415 I/Snapshots: Wrote 30-1280x688-library.png
+20:06:50.727 I/Snapshots: Wrote 30-1280x688-stats.png
+20:06:53.042 I/Snapshots: Wrote 30-1280x688-settings.png
+20:06:56.643 I/Snapshots: Wrote 30-1280x688-now-playing-panel.png
+20:06:59.963 I/Snapshots: Wrote 30-1280x688-player.png
+20:07:03.335 I/Snapshots: Wrote 30-1280x688-player-lyrics.png
+20:07:05.563 I/Snapshots: Wrote 30-1280x688-player-queue.png
+20:07:12.309 I/Snapshots: Wrote 30-1536x824-home.png
+20:07:16.666 I/Snapshots: Wrote 30-1536x824-search-results.png
+20:07:20.998 I/Snapshots: Wrote 30-1536x824-album.png
+20:07:25.422 I/Snapshots: Wrote 30-1536x824-artist.png
+20:07:29.861 I/Snapshots: Wrote 30-1536x824-playlist.png
+20:07:34.600 I/Snapshots: Wrote 30-1536x824-explore.png
+20:07:38.117 I/Snapshots: Wrote 30-1536x824-library.png
+20:07:41.663 I/Snapshots: Wrote 30-1536x824-stats.png
+20:07:44.083 I/Snapshots: Wrote 30-1536x824-settings.png
+20:07:47.948 I/Snapshots: Wrote 30-1536x824-now-playing-panel.png
+20:07:51.311 I/Snapshots: Wrote 30-1536x824-player.png
+20:07:54.746 I/Snapshots: Wrote 30-1536x824-player-lyrics.png
+20:07:57.093 I/Snapshots: Wrote 30-1536x824-player-queue.png
+20:08:04.137 I/Snapshots: Wrote 30-1920x1080-home.png
+20:08:08.671 I/Snapshots: Wrote 30-1920x1080-search-results.png
+20:08:13.143 I/Snapshots: Wrote 30-1920x1080-album.png
+20:08:17.948 I/Snapshots: Wrote 30-1920x1080-artist.png
+20:08:22.501 I/Snapshots: Wrote 30-1920x1080-playlist.png
+20:08:27.882 I/Snapshots: Wrote 30-1920x1080-explore.png
+20:08:31.443 I/Snapshots: Wrote 30-1920x1080-library.png
+20:08:35.077 I/Snapshots: Wrote 30-1920x1080-stats.png
+20:08:37.624 I/Snapshots: Wrote 30-1920x1080-settings.png
+20:08:41.552 I/Snapshots: Wrote 30-1920x1080-now-playing-panel.png
+20:08:45.049 I/Snapshots: Wrote 30-1920x1080-player.png
+20:08:48.645 I/Snapshots: Wrote 30-1920x1080-player-lyrics.png
+20:08:51.208 I/Snapshots: Wrote 30-1920x1080-player-queue.png
+20:08:59.110 I/Snapshots: Wrote 30-2560x1440-home.png
+20:09:03.827 I/Snapshots: Wrote 30-2560x1440-search-results.png
+20:09:08.405 I/Snapshots: Wrote 30-2560x1440-album.png
+20:09:13.511 I/Snapshots: Wrote 30-2560x1440-artist.png
+20:09:18.125 I/Snapshots: Wrote 30-2560x1440-playlist.png
+20:09:23.817 I/Snapshots: Wrote 30-2560x1440-explore.png
+20:09:27.397 I/Snapshots: Wrote 30-2560x1440-library.png
+20:09:31.059 I/Snapshots: Wrote 30-2560x1440-stats.png
+20:09:33.489 I/Snapshots: Wrote 30-2560x1440-settings.png
+20:09:38.587 I/Snapshots: Wrote 30-2560x1440-now-playing-panel.png
+20:09:42.344 I/Snapshots: Wrote 30-2560x1440-player.png
+20:09:46.213 I/Snapshots: Wrote 30-2560x1440-player-lyrics.png
+20:09:48.788 I/Snapshots: Wrote 30-2560x1440-player-queue.png
+20:09:52.962 I/Snapshots: Wrote 20b-home-feed-further.png
+20:09:59.984 I/Snapshots: Wrote 20c-home-feed-end.png
+20:24:36.270 I/Startup: Convx 1.2.3 on Windows Server 2025 amd64, Java 21.0.11, 27 GB free
+20:24:36.604 I/YouTube: Region US, language en (this PC: en-US)
+20:24:36.849 I/LocalCopies: Download folder: 0 songs, 0 read
+20:24:36.870 I/LocalMusic: Scanned 1 folders: 0 songs, 0 new, 0 gone, 0 read
+20:24:38.542 I/TitleBar: Custom title bar on, buttons take 141.0px
+20:24:38.714 I/Lyrics: PaxSenix: Spotify: nothing after 126 ms
+20:24:38.717 I/Lyrics: PaxSenix: Musixmatch: nothing after 131 ms
+20:24:38.732 I/Lyrics: PaxSenix: Spotify: nothing after 47 ms
+20:24:38.736 I/Lyrics: PaxSenix: Musixmatch: nothing after 153 ms
+20:24:39.606 I/Lyrics: Genius: nothing after 1022 ms
+20:24:39.663 I/Lyrics: Genius: nothing after 1077 ms
+20:24:39.704 I/Lyrics: lrc.red: nothing after 1119 ms
+20:24:39.785 I/Lyrics: SimpMusic: nothing after 1201 ms
+20:24:39.880 I/Lyrics: BetterLyrics Portato: nothing after 1295 ms
+20:24:39.919 I/Lyrics: BiniLyrics: nothing after 1334 ms
+20:24:40.084 I/Lyrics: YouTube Subtitle: nothing after 1498 ms
+20:24:40.086 I/Lyrics: lrc.red: words after 1503 ms
+20:24:40.088 I/Lyrics: SimpMusic: nothing after 1503 ms
+20:24:40.094 I/Lyrics: Musixmatch: nothing after 1511 ms
+20:24:40.117 I/Lyrics: LRCLIB: lines after 1533 ms
+20:24:40.126 I/Lyrics: Better Lyrics: words after 1543 ms
+20:24:40.130 I/Lyrics: BetterLyrics Portato: words after 1546 ms
+20:24:40.135 I/Lyrics: YouTube Subtitle: nothing after 1551 ms
+20:24:40.147 I/Lyrics: Unison: words after 1563 ms
+20:24:40.159 I/Lyrics: Musixmatch: nothing after 1574 ms
+20:24:40.182 I/Lyrics: BiniLyrics: lines after 1598 ms
+20:24:40.234 I/Lyrics: LRCLIB: nothing after 1649 ms
+20:24:40.252 I/Lyrics: LyricsPlus: words after 1668 ms
+20:24:40.289 I/Lyrics: Better Lyrics: nothing after 1703 ms
+20:24:40.322 I/Lyrics: Unison: nothing after 1736 ms
+20:24:40.420 I/Lyrics: Megalobiz: nothing after 1835 ms
+20:24:40.420 I/Lyrics: Megalobiz: nothing after 1837 ms
+20:24:40.536 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 0VjIjW4GlUZAMYd2vXMi3b
+20:24:40.538 I/Lyrics: Spicy Lyrics: words after 1955 ms
+20:24:40.634 I/Lyrics: Spicy Lyrics: nothing after 2048 ms
+20:24:40.719 I/Lyrics: LyricsPlus: nothing after 2134 ms
+20:24:40.959 I/Lyrics: YouTube Music: nothing after 2374 ms
+20:24:41.248 I/Lyrics: PaxSenix: nothing after 2662 ms
+20:24:41.449 I/Lyrics: KuGou: lines after 2864 ms
+20:24:45.155 I/Touch: Listening to touch on 3 windows
+20:24:45.219 I/MediaControls: Windows media controls on
+20:24:45.358 I/MediaControls: Taskbar buttons on, 3 of 3 pictures, dark glyphs for a light taskbar

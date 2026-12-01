@@ -1,0 +1,85 @@
+﻿33 running samples, 708 in native code
+
+Threads by CPU (share of the whole processor, average):
+    7.02%  C2 CompilerThread1
+    2.58%  pool-1-thread-2
+    1.53%  C2 CompilerThread0
+    0.88%  DefaultDispatcher-worker-9
+    0.82%  AWT-EventQueue-0
+    0.71%  C1 CompilerThread0
+    0.61%  DefaultDispatcher-worker-10
+    0.44%  DefaultDispatcher-worker-16
+    0.44%  DefaultDispatcher-worker-6
+    0.35%  DefaultDispatcher-worker-15
+    0.35%  DefaultDispatcher-worker-13
+    0.26%  DefaultDispatcher-worker-12
+    0.18%  DefaultDispatcher-worker-5
+    0.10%  OkHttp Dispatcher
+    0.09%  DefaultDispatcher-worker-11
+
+Running samples by thread:
+     18  AWT-EventQueue-0
+      4  DefaultDispatcher-worker-13
+      3  DefaultDispatcher-worker-10
+      2  DefaultDispatcher-worker-16
+      2  DefaultDispatcher-worker-9
+      2  TimerQueue
+      1  DefaultDispatcher-worker-3
+      1  DefaultDispatcher-worker-6
+
+Top frames:
+      2  java/lang/String.charAt
+      1  sun/awt/AWTThreading.notifyEventDispatchThreadFree
+      1  androidx.compose.runtime.saveable.SaveableStateHolderImpl$$Lambda/0x0000000100601498.invoke
+      1  io/ktor/client/engine/UtilsKt.mergeHeaders$lambda$1
+      1  java/lang/String.hashCode
+      1  java/lang/String.substring
+      1  java/lang/StringUTF16.compress
+      1  kotlinx/serialization/json/internal/StreamingJsonDecoder.<init>
+      1  kotlinx/serialization/json/internal/AbstractJsonLexer.isValidValueStart
+      1  io/ktor/util/CaseInsensitiveMap.getEntries
+      1  io/ktor/http/HttpHeaders.checkHeaderValue
+      1  kotlinx/io/internal/_Utf8Kt.commonToUtf8String
+      1  com/music/innertube/models/QueueAddEndpoint$$serializer.deserialize
+      1  kotlinx/serialization/json/internal/AbstractJsonLexer.peekNextToken
+      1  java/lang/StringUTF16.indexOf
+      1  androidx/compose/ui/graphics/GraphicsLayerModifierKt.graphicsLayer-_6ThJ44
+      1  kotlinx/coroutines/CoroutineContextKt.hasCopyableElements
+      1  androidx/compose/runtime/ComposerImpl.recompose-aFTiNEg$runtime
+      1  androidx/compose/ui/node/MeasurePassDelegate.markSubtreeAsNotPlaced
+      1  androidx/compose/runtime/snapshots/TransparentObserverMutableSnapshot.getInvalid$runtime
+      1  java/lang/invoke/DirectMethodHandle.allocateInstance
+      1  androidx/compose/runtime/ComposerImpl.recordDelete
+      1  kotlin/jvm/internal/Intrinsics.throwParameterIsNullNPE
+      1  javax/swing/Timer.post
+      1  java/util/PriorityQueue.poll
+
+First Convx frame:
+      1  com.convx.desktop.ui.screens.MoodTilesKt$$Lambda/0x00000001008b13b0.invoke
+      1  com.convx.desktop.ui.components.PageInsetsKt$$Lambda/0x000000010083c258.invoke
+      1  com.convx.desktop.ui.screens.HomePartsKt$$Lambda/0x00000001008a1e40.invoke
+      1  com.convx.desktop.ui.components.ItemsKt$$Lambda/0x00000001008376e0.invoke
+      1  com.convx.desktop.ui.components.ItemsKt$$Lambda/0x000000010083e448.invoke
+
+First Compose/Skia frame:
+      3  androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$$Lambda/0x00000001007aea40.invoke
+      2  androidx.compose.ui.platform.FlushCoroutineDispatcher$$Lambda/0x000000010056e568.run
+      2  androidx.compose.ui.node.MeasurePassDelegate$$Lambda/0x0000000100461180.invoke
+      2  androidx.compose.foundation.lazy.layout.LazyLayoutKt$LazyLayout$2$$Lambda/0x000000010065f120.invoke
+      1  androidx.compose.runtime.saveable.SaveableStateHolderImpl$$Lambda/0x0000000100601498.invoke
+      1  androidx.compose.ui.platform.FlushCoroutineDispatcher$dispatch$2$$Lambda/0x00000001007a0ad0.invoke
+      1  androidx.compose.ui.node.MeasurePassDelegate$$Lambda/0x0000000100460f28.invoke
+      1  androidx.compose.animation.core.AnimateAsStateKt$$Lambda/0x00000001005ba000.invoke
+      1  androidx.compose.foundation.layout.BoxWithConstraintsKt$$Lambda/0x000000010054c028.invoke
+      1  androidx.compose.foundation.gestures.MouseWheelScrollingLogic$dispatchMouseWheelScroll$3$$Lambda/0x000000010089aa90.invoke
+      1  androidx.compose.animation.AnimatedVisibilityKt$$Lambda/0x0000000100662de0.invoke
+      1  androidx.compose.ui.node.OwnerSnapshotObserver$$Lambda/0x00000001008079d0.invoke
+
+Native samples, top frame (threads waiting in native code show here too):
+    515  sun/nio/ch/Net.poll
+     57  com/sun/jna/Native.invokeInt
+     57  sun/nio/ch/Net.accept
+     57  sun/awt/windows/WToolkit.eventLoop
+     20  org/jetbrains/skiko/context/Direct3DContextHandler.flush
+      1  org/jetbrains/skia/ImageKt._nScalePixels
+      1  org/jetbrains/skia/PictureRecorderKt._nFinishRecordingAsPicture

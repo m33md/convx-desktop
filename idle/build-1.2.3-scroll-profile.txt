@@ -1,0 +1,80 @@
+﻿29 running samples, 714 in native code
+
+Threads by CPU (share of the whole processor, average):
+    8.36%  C2 CompilerThread1
+    3.21%  pool-1-thread-2
+    1.31%  C2 CompilerThread0
+    0.74%  AWT-EventQueue-0
+    0.61%  C1 CompilerThread0
+    0.36%  DefaultDispatcher-worker-10
+    0.36%  DefaultDispatcher-worker-8
+    0.19%  AWT-Windows
+    0.18%  DefaultDispatcher-worker-5
+    0.09%  DefaultDispatcher-worker-21
+    0.09%  DefaultDispatcher-worker-13
+    0.09%  DefaultDispatcher-worker-11
+    0.09%  DefaultDispatcher-worker-7
+    0.07%  JFR Periodic Tasks
+    0.05%  JFR Recording Scheduler
+
+Running samples by thread:
+     23  AWT-EventQueue-0
+      2  DefaultDispatcher-worker-20
+      1  TimerQueue
+      1  pool-1-thread-2
+      1  Reference Handler
+      1  kotlinx.coroutines.DefaultExecutor
+
+Top frames:
+      2  java/util/concurrent/atomic/AtomicReferenceFieldUpdater$AtomicReferenceFieldUpdaterImpl.accessCheck
+      1  java/util/WeakHashMap.getTable
+      1  java/lang/invoke/VarHandleInts$FieldInstanceReadWrite.compareAndSet
+      1  androidx/compose/runtime/ComposerImpl.doCompose-aFTiNEg
+      1  androidx/compose/ui/text/platform/ParagraphBuilder.build
+      1  androidx/collection/MutableLongObjectMap.initializeGrowth
+      1  org/jetbrains/skiko/redrawer/Direct3DRedrawer.getDevice
+      1  androidx/compose/foundation/lazy/LazyListItemProviderKt$rememberLazyListItemProviderLambda$1$1.get
+      1  kotlinx/coroutines/flow/FlowKt__ReduceKt$first$$inlined$collectWhile$2.emit
+      1  androidx/compose/ui/node/LayoutNode.attach$ui
+      1  java/util/concurrent/locks/LockSupport.unpark
+      1  androidx/compose/ui/node/TraversableNodeKt.traverseAncestors
+      1  androidx/compose/runtime/changelist/Operations.pushOp
+      1  androidx/compose/ui/node/MeasureAndLayoutDelegate.measureAndLayout
+      1  java/util/ArrayList.grow
+      1  androidx/compose/ui/node/NodeCoordinator.fromParentPosition-8S9VItk
+      1  com/convx/desktop/ui/components/MenuMorph$run$2.<init>
+      1  androidx/compose/foundation/text/modifiers/TextStringSimpleNode.draw
+      1  java/awt/Toolkit.getDefaultToolkit
+      1  androidx/compose/ui/input/pointer/HitPathTracker.addHitPath-QJqDSyo
+      1  androidx/compose/runtime/Recomposer.deriveStateLocked
+      1  androidx/compose/runtime/changelist/ChangeList.pushUpdateAuxData
+      1  java/awt/EventDispatchThread.pumpEventsForFilter
+      1  kotlinx/coroutines/scheduling/CoroutineScheduler$Worker.runWorker
+      1  kotlinx/coroutines/internal/DispatchedContinuation.getContext
+
+First Convx frame:
+      1  com.convx.desktop.ui.screens.HomeScreenKt$$Lambda/0x0000000100826628.invoke
+      1  com.convx.desktop.ui.components.PageInsetsKt$$Lambda/0x00000001008278e8.invoke
+
+First Compose/Skia frame:
+      3  androidx.compose.foundation.lazy.layout.LazyLayoutKt$LazyLayout$2$$Lambda/0x000000010068cd38.invoke
+      2  androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$$Lambda/0x00000001007ddf70.invoke
+      1  androidx.compose.ui.node.MeasurePassDelegate$$Lambda/0x0000000100498cf0.invoke
+      1  androidx.compose.foundation.lazy.layout.LazyLayoutKt$LazyLayout$2$$Lambda/0x000000010068ba28.invoke
+      1  androidx.compose.ui.scene.ComposeSceneMediator$$Lambda/0x000000010053bd30.invoke
+      1  androidx.compose.ui.platform.FlushCoroutineDispatcher$dispatch$2$$Lambda/0x00000001007cf4f0.invoke
+      1  androidx.compose.ui.node.NodeCoordinator$$Lambda/0x00000001007b65c8.invoke
+      1  androidx.compose.ui.platform.FlushCoroutineDispatcher$$Lambda/0x000000010050e740.invoke
+      1  androidx.compose.runtime.Recomposer$$Lambda/0x00000001003064d0.invoke
+      1  androidx.compose.ui.scene.ComposeSceneRecomposer$$Lambda/0x00000001007bcc78.run
+      1  androidx.compose.ui.node.ComposeUiNode$Companion$$Lambda/0x0000000100513130.invoke
+
+Native samples, top frame (threads waiting in native code show here too):
+    520  sun/nio/ch/Net.poll
+     58  com/sun/jna/Native.invokeInt
+     57  sun/nio/ch/Net.accept
+     57  sun/awt/windows/WToolkit.eventLoop
+     19  org/jetbrains/skiko/context/Direct3DContextHandler.flush
+      1  org/jetbrains/skia/ImageKt._nScalePixels
+      1  org/jetbrains/skia/impl/Managed._nInvokeFinalizer
+      1  org/jetbrains/skia/CanvasKt._nDrawPicture

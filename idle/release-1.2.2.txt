@@ -1,0 +1,15 @@
+Idle check: release-1.2.2 (D:\a\_temp\release\Convx\Convx.exe)
+Measured process 1520 (Convx), started by 9304
+CPU while idle: 0.3% of all 4 threads (1.2% of one)
+Memory: working set 438 MB, private working set 358 MB (Task Manager's column), private bytes 457 MB; graphics memory dedicated 0 MB, shared 59 MB
+Threads: 62
+CPU while scrolling for 15 s: 36.1% of all 4 threads (144.4% of one)
+Memory right after scrolling: working set 485 MB, private working set 408 MB (Task Manager's column), private bytes 585 MB; graphics memory dedicated 0 MB, shared 126 MB
+Memory 75 s after scrolling: working set 387 MB, private working set 347 MB (Task Manager's column), private bytes 584 MB; graphics memory dedicated 0 MB, shared 126 MB
+20:13:42.780 I/Perf: Last 30 s: CPU 1.6% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 439 MB in use, 465 MB private; Java heap 50 of 68 MB, other Java 106 MB, covers 5 MB
+20:14:12.783 I/Perf: Last 30 s: CPU 0.4% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 438 MB in use, 456 MB private; Java heap 53 of 68 MB, other Java 107 MB, covers 5 MB
+20:14:42.785 I/Perf: Last 30 s: CPU 1.2% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 455 MB in use, 489 MB private; Java heap 53 of 82 MB, other Java 111 MB, covers 5 MB
+20:15:12.790 I/Perf: Last 30 s: CPU 10.0% of 4 threads, 1.1 frames/s (DIRECT3D), window in front. Memory: 509 MB in use, 605 MB private; Java heap 73 of 88 MB, other Java 115 MB, covers 10 MB
+20:15:42.793 I/Perf: Last 30 s: CPU 10.5% of 4 threads, 1.9 frames/s (DIRECT3D), window in front. Memory: 481 MB in use, 585 MB private; Java heap 55 of 69 MB, other Java 116 MB, covers 10 MB
+20:16:12.798 I/Perf: Last 30 s: CPU 0.1% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 456 MB in use, 583 MB private; Java heap 56 of 69 MB, other Java 116 MB, covers 10 MB
+20:16:42.800 I/Perf: Last 30 s: CPU 0.1% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 422 MB in use, 583 MB private; Java heap 57 of 69 MB, other Java 116 MB, covers 10 MB

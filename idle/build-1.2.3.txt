@@ -1,0 +1,16 @@
+Idle check: build-1.2.3 (D:\a\convx-desktop\convx-desktop\desktop\build\compose\binaries\main\app\Convx\Convx.exe)
+Measured process 6608 (Convx), started by 7480
+CPU while idle: 0.2% of all 4 threads (0.9% of one)
+Memory: working set 442 MB, private working set 363 MB (Task Manager's column), private bytes 456 MB; graphics memory dedicated 0 MB, shared 61 MB
+Threads: 66
+CPU while scrolling for 15 s: 31.6% of all 4 threads (126.4% of one)
+Memory right after scrolling: working set 489 MB, private working set 413 MB (Task Manager's column), private bytes 599 MB; graphics memory dedicated 0 MB, shared 126 MB
+Memory 75 s after scrolling: working set 380 MB, private working set 347 MB (Task Manager's column), private bytes 596 MB; graphics memory dedicated 0 MB, shared 126 MB
+20:17:17.493 I/Memory: Java heap trimmed from 175 to 64 MB (37 MB in use)
+20:17:37.444 I/Perf: Last 30 s: CPU 5.6% of 4 threads, 0.2 frames/s (DIRECT3D), window in front. Memory: 454 MB in use, 472 MB private; Java heap 38 of 64 MB, other Java 107 MB, covers 9 MB
+20:18:07.448 I/Perf: Last 30 s: CPU 0.3% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 439 MB in use, 453 MB private; Java heap 42 of 64 MB, other Java 108 MB, covers 9 MB
+20:18:37.449 I/Perf: Last 30 s: CPU 1.3% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 451 MB in use, 481 MB private; Java heap 61 of 64 MB, other Java 111 MB, covers 9 MB
+20:19:07.453 I/Perf: Last 30 s: CPU 8.1% of 4 threads, 0.9 frames/s (DIRECT3D), window in front. Memory: 492 MB in use, 593 MB private; Java heap 39 of 69 MB, other Java 118 MB, covers 10 MB
+20:19:37.456 I/Perf: Last 30 s: CPU 10.1% of 4 threads, 1.7 frames/s (DIRECT3D), window in front. Memory: 487 MB in use, 598 MB private; Java heap 57 of 69 MB, other Java 122 MB, covers 10 MB
+20:20:07.460 I/Perf: Last 30 s: CPU 0.2% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 454 MB in use, 597 MB private; Java heap 58 of 69 MB, other Java 122 MB, covers 10 MB
+20:20:37.463 I/Perf: Last 30 s: CPU 0.1% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 419 MB in use, 596 MB private; Java heap 58 of 69 MB, other Java 122 MB, covers 10 MB

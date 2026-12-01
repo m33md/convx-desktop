@@ -1,0 +1,23 @@
+20:13:02.818 I/Startup: Convx 1.2.2 on Windows Server 2025 amd64, Java 21.0.11, 143 GB free
+20:13:03.107 I/YouTube: Region US, language en (this PC: en-US)
+20:13:03.423 I/LocalCopies: Download folder: 0 songs, 0 read
+20:13:03.450 I/LocalMusic: Scanned 1 folders: 0 songs, 0 new, 0 gone, 0 read
+20:13:07.570 I/TitleBar: Custom title bar on, buttons take 141.0px
+20:13:07.622 I/Lyrics: PaxSenix: Spotify: nothing after 6 ms
+20:13:07.623 I/Lyrics: PaxSenix: Musixmatch: nothing after 18 ms
+20:13:07.868 I/Lyrics: YouTube Subtitle: nothing after 263 ms
+20:13:07.981 I/Lyrics: LRCLIB: lines after 375 ms
+20:13:08.004 I/Lyrics: Genius: nothing after 397 ms
+20:13:08.133 I/Lyrics: BetterLyrics Portato: words after 527 ms
+20:13:08.134 I/SpicyLyrics: Syllable lyrics from spicy_lyrics for 0VjIjW4GlUZAMYd2vXMi3b
+20:13:08.136 I/Lyrics: Spicy Lyrics: words after 530 ms
+20:13:12.812 I/Touch: Listening to touch on 3 windows
+20:13:12.854 I/MediaControls: Windows media controls on
+20:13:12.972 I/MediaControls: Taskbar buttons on, 3 of 3 pictures, dark glyphs for a light taskbar
+20:13:42.780 I/Perf: Last 30 s: CPU 1.6% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 439 MB in use, 465 MB private; Java heap 50 of 68 MB, other Java 106 MB, covers 5 MB
+20:14:12.783 I/Perf: Last 30 s: CPU 0.4% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 438 MB in use, 456 MB private; Java heap 53 of 68 MB, other Java 107 MB, covers 5 MB
+20:14:42.785 I/Perf: Last 30 s: CPU 1.2% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 455 MB in use, 489 MB private; Java heap 53 of 82 MB, other Java 111 MB, covers 5 MB
+20:15:12.790 I/Perf: Last 30 s: CPU 10.0% of 4 threads, 1.1 frames/s (DIRECT3D), window in front. Memory: 509 MB in use, 605 MB private; Java heap 73 of 88 MB, other Java 115 MB, covers 10 MB
+20:15:42.793 I/Perf: Last 30 s: CPU 10.5% of 4 threads, 1.9 frames/s (DIRECT3D), window in front. Memory: 481 MB in use, 585 MB private; Java heap 55 of 69 MB, other Java 116 MB, covers 10 MB
+20:16:12.798 I/Perf: Last 30 s: CPU 0.1% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 456 MB in use, 583 MB private; Java heap 56 of 69 MB, other Java 116 MB, covers 10 MB
+20:16:42.800 I/Perf: Last 30 s: CPU 0.1% of 4 threads, 0.0 frames/s (DIRECT3D), window in front. Memory: 422 MB in use, 583 MB private; Java heap 57 of 69 MB, other Java 116 MB, covers 10 MB

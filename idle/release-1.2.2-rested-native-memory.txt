@@ -1,0 +1,71 @@
+﻿1520:
+
+Native Memory Tracking:
+
+(Omitting categories weighting less than 1MB)
+
+Total: reserved=2592MB, committed=283MB
+       malloc: 69MB #274140
+       mmap:   reserved=2523MB, committed=214MB
+
+-                 Java Heap (reserved=1024MB, committed=69MB)
+                            (mmap: reserved=1024MB, committed=69MB, peak=209MB) 
+ 
+-                     Class (reserved=1025MB, committed=10MB)
+                            (classes #13518)
+                            (  instance classes #12806, array classes #712)
+                            (malloc=1MB #36474) (peak=1MB #37487) 
+                            (mmap: reserved=1024MB, committed=9MB, at peak) 
+                            (  Metadata:   )
+                            (    reserved=128MB, committed=72MB)
+                            (    used=72MB)
+                            (    waste=1MB =0.80%)
+                            (  Class space:)
+                            (    reserved=1024MB, committed=9MB)
+                            (    used=8MB)
+                            (    waste=0MB =4.73%)
+ 
+-                    Thread (reserved=53MB, committed=4MB)
+                            (threads #53)
+                            (stack: reserved=53MB, committed=3MB, peak=3MB)
+                            (arena=0MB #104) (peak=2MB #164)
+ 
+-                      Code (reserved=244MB, committed=29MB)
+                            (malloc=2MB #13534) (peak=3MB #15738) 
+                            (mmap: reserved=242MB, committed=27MB, at peak) 
+ 
+-                        GC (reserved=62MB, committed=43MB)
+                            (malloc=10MB #11343) (peak=10MB #12533) 
+                            (mmap: reserved=52MB, committed=34MB, peak=36MB) 
+ 
+-                  Compiler (reserved=0MB, committed=0MB)
+                            (arena=0MB #4) (peak=42MB #22)
+ 
+-                  Internal (reserved=2MB, committed=2MB)
+                            (malloc=2MB #14066) (peak=2MB #14152) 
+ 
+-                     Other (reserved=1MB, committed=1MB)
+                            (malloc=1MB #45) (peak=2MB #80) 
+ 
+-                    Symbol (reserved=30MB, committed=30MB)
+                            (malloc=22MB #177051) (at peak) 
+                            (arena=7MB #1) (at peak)
+ 
+-    Native Memory Tracking (reserved=4MB, committed=4MB)
+                            (tracking overhead=4MB)
+ 
+-               Arena Chunk (reserved=0MB, committed=0MB)
+                            (malloc=0MB #342) (peak=52MB #1376) 
+ 
+-                   Tracing (reserved=16MB, committed=16MB)
+                            (malloc=16MB #505) (peak=21MB #12792) 
+ 
+-                Statistics (reserved=1MB, committed=1MB)
+                            (malloc=1MB #3) (peak=1MB #7) 
+ 
+-                 Metaspace (reserved=128MB, committed=73MB)
+                            (mmap: reserved=128MB, committed=72MB, at peak) 
+ 
+-      String Deduplication (reserved=1MB, committed=1MB)
+                            (malloc=1MB #12796) (peak=2MB #18806) 
+ 

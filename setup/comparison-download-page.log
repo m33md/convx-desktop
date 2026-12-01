@@ -1,0 +1,76 @@
+[22F4:1B40][2026-12-01T20:23:22]i001: Burn x86 v5.0.2+aa65968c419420d32e3e1b647aea0082f5ca5b78, Windows v10.0 x64 (Build 26100: Service Pack 0), path: D:\a\convx-desktop\convx-desktop\desktop\build\download-page\Convx-Setup-1.2.2.exe
+[22F4:1B40][2026-12-01T20:23:22]i000: Initializing formatted variable 'LaunchTarget' to value '[InstallFolder]\Convx.exe'
+[22F4:1B40][2026-12-01T20:23:22]i000: Initializing string variable 'ConvxCheckAs32Bit' to value ''
+[22F4:1B40][2026-12-01T20:23:22]i000: Initializing string variable 'ConvxVersion' to value '1.2.2'
+[22F4:1B40][2026-12-01T20:23:22]i000: Initializing formatted variable 'InstallFolder' to value '[LocalAppDataFolder]Convx'
+[22F4:1B40][2026-12-01T20:23:22]i009: Command Line: '/quiet /norestart -log D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page.log'
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleOriginalSource' to value 'D:\a\convx-desktop\convx-desktop\desktop\build\download-page\Convx-Setup-1.2.2.exe'
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleOriginalSourceFolder' to value 'D:\a\convx-desktop\convx-desktop\desktop\build\download-page\'
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleLog' to value 'D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page.log'
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleInProgressName' to value ''
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleName' to value 'Convx'
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleManufacturer' to value 'Convx'
+[22F4:0560][2026-12-01T20:23:22]i000: Setting version variable 'WixBundleFileVersion' to value '5.0.2.0'
+[22F4:0560][2026-12-01T20:23:22]i000: Setting numeric variable 'WixStdBASuppressOptionsUI' to value 1
+[22F4:0560][2026-12-01T20:23:22]i000: Setting numeric variable 'WixStdBALanguageId' to value 1033
+[22F4:1B40][2026-12-01T20:23:22]i100: Detect begin, 1 packages
+[22F4:1B40][2026-12-01T20:23:22]i000: Product or related product not found: {6F1D1A6E-6A52-4F6B-9B0E-3C1F2D7A9C41}
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting version variable 'ConvxInstalledVersion' to value '0.0.0.0'
+[22F4:1B40][2026-12-01T20:23:22]i101: Detected package: ConvxMsi, state: Absent, cached: No, install registration state: Absent, cache registration state: Absent
+[22F4:0560][2026-12-01T20:23:22]i052: Condition 'VersionNT64 AND NOT ConvxCheckAs32Bit' evaluates to true.
+[22F4:1B40][2026-12-01T20:23:22]i199: Detect complete, result: 0x0, registration state: None, cached: No, eligible for cleanup: No
+[22F4:1B40][2026-12-01T20:23:22]i200: Plan begin, 1 packages, action: Install
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleRollbackLog_ConvxMsi' to value 'D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page_000_ConvxMsi_rollback.log'
+[22F4:1B40][2026-12-01T20:23:22]i000: Setting string variable 'WixBundleLog_ConvxMsi' to value 'D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page_000_ConvxMsi.log'
+[22F4:1B40][2026-12-01T20:23:22]i222: Planned rollback boundary: 'WixDefaultBoundary', vital: Yes, transaction: No (default: No)
+[22F4:1B40][2026-12-01T20:23:22]i201: Planned package: ConvxMsi, state: Absent, default requested: Present, ba requested: Present, execute: Install, rollback: Uninstall, default cache strategy: Keep, ba requested strategy: Keep, cache: Vital, uncache: No, dependency: Register, expected install registration state: Present, expected cache registration state: Present
+[22F4:1B40][2026-12-01T20:23:22]i299: Plan complete, result: 0x0
+[22F4:1B40][2026-12-01T20:23:22]i300: Apply begin
+[22F4:1B40][2026-12-01T20:23:22]i370: Session begin, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{0981040B-B4EC-468C-92B8-66052603094D}, options: 0x3, disable resume: No
+[22F4:1B40][2026-12-01T20:23:22]i000: Caching bundle from: 'C:\Windows\TEMP\{B4CC9082-0435-4437-ADF0-FA4459AF35C9}\.be\Convx-Setup.exe' to: 'C:\Users\runneradmin\AppData\Local\Package Cache\{0981040B-B4EC-468C-92B8-66052603094D}\Convx-Setup.exe'
+[22F4:1B40][2026-12-01T20:23:22]i320: Registering bundle dependency provider: {0981040B-B4EC-468C-92B8-66052603094D}, version: 1.2.127
+[22F4:1B40][2026-12-01T20:23:22]i371: Updating session, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{0981040B-B4EC-468C-92B8-66052603094D}, resume: Active, restart initiated: No, disable resume: No
+[22F4:1DC8][2026-12-01T20:23:24]i305: Verified acquired payload: ConvxMsi at path: C:\Users\runneradmin\AppData\Local\Package Cache\.unverified\ConvxMsi, moving to: C:\Users\runneradmin\AppData\Local\Package Cache\{DED6A2EE-6C39-39C7-86FC-C6626231C525}v1.2.127\Convx-1.2.127.msi.
+[22F4:1B40][2026-12-01T20:23:24]i323: Registering package dependency provider: {DED6A2EE-6C39-39C7-86FC-C6626231C525}_v1.2.127, version: 1.2.127, package: ConvxMsi
+[22F4:1B40][2026-12-01T20:23:24]i301: Applying execute package: ConvxMsi, action: Install, path: C:\Users\runneradmin\AppData\Local\Package Cache\{DED6A2EE-6C39-39C7-86FC-C6626231C525}v1.2.127\Convx-1.2.127.msi, arguments: ' INSTALLDIR="C:\Users\runneradmin\AppData\Local\Convx" ARPSYSTEMCOMPONENT="1" MSIFASTINSTALL="7" BURNMSIINSTALL=1 REINSTALLMODE="muso" REBOOT=ReallySuppress'
+[22F4:1B40][2026-12-01T20:23:30]i319: Applied execute package: ConvxMsi, result: 0x0, restart: None
+[22F4:1B40][2026-12-01T20:23:30]i325: Registering dependency: {0981040B-B4EC-468C-92B8-66052603094D} on package provider: {DED6A2EE-6C39-39C7-86FC-C6626231C525}_v1.2.127, package: ConvxMsi
+[22F4:1B40][2026-12-01T20:23:30]i373: Calculating whether to keep registration
+[22F4:1B40][2026-12-01T20:23:30]i374:   package: ConvxMsi, install registration state: Present, cache registration state: Present
+[22F4:1B40][2026-12-01T20:23:30]i372: Session end, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{0981040B-B4EC-468C-92B8-66052603094D}, resume: ARP, restart: None, disable resume: No, default registration: Full, ba requested registration: Full
+[22F4:1B40][2026-12-01T20:23:30]i371: Updating session, registration key: SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{0981040B-B4EC-468C-92B8-66052603094D}, resume: ARP, restart initiated: No, disable resume: No
+[22F4:0560][2026-12-01T20:23:30]i000: Setting string variable 'WixStdBARestartRequired' to value ''
+[22F4:1B40][2026-12-01T20:23:30]i399: Apply complete, result: 0x0, restart: None, ba requested restart:  No
+[22F4:1B40][2026-12-01T20:23:30]i500: Shutting down, exit code: 0x0
+[22F4:1B40][2026-12-01T20:23:30]i502: Cleanup begin.
+[22F4:1B40][2026-12-01T20:23:30]i503: Cleanup not required due to running Apply.
+[22F4:1B40][2026-12-01T20:23:30]i599: Cleanup complete, result: 0x0
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: ConvxCheckAs32Bit = 
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: ConvxInstalledVersion = 0.0.0.0
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: ConvxVersion = 1.2.2
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: InstallFolder = C:\Users\runneradmin\AppData\Local\Convx
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: LaunchTarget = C:\Users\runneradmin\AppData\Local\Convx\Convx.exe
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: LocalAppDataFolder = C:\Users\runneradmin\AppData\Local\
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: RebootPending = 1
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: VersionNT64 = 10.0.0.0
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleAction = 6
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleCommandLineAction = 6
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleElevated = 1
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleFileVersion = 5.0.2.0
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleInProgressName = 
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleInstalled = 0
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleLog = D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page.log
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleLog_ConvxMsi = D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page_000_ConvxMsi.log
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleManufacturer = Convx
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleName = Convx
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleOriginalSource = D:\a\convx-desktop\convx-desktop\desktop\build\download-page\Convx-Setup-1.2.2.exe
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleOriginalSourceFolder = D:\a\convx-desktop\convx-desktop\desktop\build\download-page\
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleProviderKey = {0981040B-B4EC-468C-92B8-66052603094D}
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleRollbackLog_ConvxMsi = D:\a\convx-desktop\convx-desktop\desktop\build\snapshots\setup\comparison-download-page_000_ConvxMsi_rollback.log
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleTag = 
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleUILevel = 2
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixBundleVersion = 1.2.127
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixStdBALanguageId = 1033
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixStdBARestartRequired = 
+[22F4:1B40][2026-12-01T20:23:30]i410: Variable: WixStdBASuppressOptionsUI = 1
+[22F4:1B40][2026-12-01T20:23:30]i007: Exit code: 0x0, restarting: No
